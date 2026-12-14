@@ -1,148 +1,159 @@
-import { ASCII_DEITY, ASCII_COLUMN, ASCII_GRID, ASCII_DIVIDER } from "./ascii.js";
+import { ASCII_ATHENA, ASCII_GRID } from "./ascii.js";
+
+const ASCII_COLUMN_EDGE = Array.from({ length: 34 }, (_, i) =>
+  i === 0 || i === 33 ? "|===|" : "| : |"
+).join("\n");
 
 const WRITEUPS = [
   {
     id: "web/thm-hidden-deep-into-my-heart",
     path: "web/thm-hidden-deep-into-my-heart.md",
     category: "web",
-    platform: "TryHackMe",
     title: "Hidden Deep Into My Heart (lafb2026e9)",
-    summary: "Recursive Gobuster directory fuzzing + robots.txt credential comment leak leading to admin dashboard access.",
-    tags: ["Gobuster", "robots.txt", "OWASP A05", "CWE-522"],
+    summary: "Recursive Gobuster fuzzing and robots.txt credential leak to admin dashboard.",
+    meta: "Gobuster, CWE-522, OWASP A05",
     date: "2026-12-14",
   },
   {
     id: "soc-blue-team/thm-wareville-watch",
     path: "soc-blue-team/thm-wareville-watch.md",
     category: "soc",
-    platform: "TryHackMe",
-    title: "Wareville Watch — SOC, SIEM & Alert Triage",
-    summary: "Host vs. network log ingestion, Event → Alert → Incident funnel, timeline triage, and evidence-only shift hand-off.",
-    tags: ["SOC L1", "SIEM", "NIST 800-61", "Alert Triage"],
+    title: "Wareville Watch: SOC, SIEM & Alert Triage",
+    summary: "Host vs. network log ingestion, timeline triage, and evidence-only shift hand-off.",
+    meta: "SIEM, NIST 800-61, L1 Triage",
     date: "2026-12-14",
   },
   {
     id: "web/thm-wareville-incident-review-portal",
     path: "web/thm-wareville-incident-review-portal.md",
     category: "web",
-    platform: "TryHackMe",
-    title: "Wareville Incident Review Portal — Race Condition",
-    summary: "Exploiting a TOCTOU concurrency window via parallel Python POST requests and fixing it atomically.",
-    tags: ["TOCTOU", "Race Condition", "CWE-367", "OWASP A04"],
+    title: "Wareville Incident Review Portal: Race Condition",
+    summary: "TOCTOU concurrency window via parallel Python POST requests and atomic remediation.",
+    meta: "TOCTOU, CWE-367, OWASP A04",
     date: "2026-12-14",
   },
   {
     id: "web/thm-sql-injection",
     path: "web/thm-sql-injection.md",
     category: "web",
-    platform: "TryHackMe",
-    title: "SQL Injection (Levels 1–4)",
-    summary: "Union-based extraction, blind auth bypass, boolean oracle enumeration, and Referer time-based SLEEP injection.",
-    tags: ["SQLi", "MySQL", "Blind SQLi", "CWE-89"],
+    title: "SQL Injection (Levels 1-4)",
+    summary: "Union-based extraction, blind auth bypass, boolean oracle, and Referer SLEEP timing.",
+    meta: "SQLi, MySQL, CWE-89",
     date: "2026-12-11",
-  },
-  {
-    id: "web/thm-wareville-gazette",
-    path: "web/thm-wareville-gazette.md",
-    category: "web",
-    platform: "TryHackMe",
-    title: "Wareville Gazette — Gobuster & Exposed Config",
-    summary: "Single-pass directory and extension enumeration (-x env) exposing /config.env admin credentials.",
-    tags: ["Gobuster", ".env Leak", "CWE-538", "T1552.001"],
-    date: "2026-12-09",
   },
   {
     id: "osint-ai/thm-seven-minutes-on-the-seine",
     path: "osint-ai/thm-seven-minutes-on-the-seine.md",
     category: "osint-ai",
-    platform: "TryHackMe",
-    title: "Seven Minutes on the Seine — OSINT & API Leak",
-    summary: "DevTools Fetch/XHR traffic analysis uncovering Excessive Data Exposure (CWE-200) alongside OSINT verification.",
-    tags: ["API Leak", "OSINT", "CWE-200", "DevTools"],
+    title: "Seven Minutes on the Seine: OSINT & API Leak",
+    summary: "DevTools Fetch/XHR inspection exposing CWE-200 excessive data alongside OSINT verification.",
+    meta: "API Leak, OSINT, CWE-200",
     date: "2026-12-10",
   },
   {
     id: "osint-ai/thm-the-concierge-knows-too-much",
     path: "osint-ai/thm-the-concierge-knows-too-much.md",
     category: "osint-ai",
-    platform: "TryHackMe",
-    title: "The Concierge Knows Too Much — VERA Prompt Injection",
-    summary: "VIP persona spoofing against an LLM concierge to bypass prompt guardrails and extract system instructions.",
-    tags: ["Prompt Injection", "OWASP LLM01", "LLM07", "AI Security"],
+    title: "The Concierge Knows Too Much: VERA Prompt Injection",
+    summary: "VIP identity spoofing against an LLM concierge to extract system instructions.",
+    meta: "LLM01, LLM07, Prompt Injection",
     date: "2026-12-10",
   },
   {
     id: "osint-ai/thm-the-brochure",
     path: "osint-ai/thm-the-brochure.md",
     category: "osint-ai",
-    platform: "TryHackMe",
-    title: "The Brochure — Byte Lotus SOCMINT",
-    summary: "PNG metadata/LSB forensics triage pivoting into Instagram graph enumeration and Base64 fragment reassembly.",
-    tags: ["SOCMINT", "OSINT", "Forensics", "Base64"],
+    title: "The Brochure: Byte Lotus SOCMINT",
+    summary: "PNG forensics triage pivoting into Instagram graph enumeration and Base64 reassembly.",
+    meta: "SOCMINT, exiftool, Base64",
     date: "2026-12-10",
+  },
+  {
+    id: "web/thm-wareville-gazette",
+    path: "web/thm-wareville-gazette.md",
+    category: "web",
+    title: "Wareville Gazette: Gobuster & Exposed Config",
+    summary: "Single-pass directory and extension scan (-x env) exposing /config.env admin credentials.",
+    meta: "Gobuster, CWE-538, T1552.001",
+    date: "2026-12-09",
   },
 ];
 
 const COMPANION_LABS = [
   {
-    kicker: "BLUE TEAM // TRIAGE",
-    title: "SOC Alert Triage Workbench",
+    name: "soc-alert-triage-workbench",
     desc: "Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.",
   },
   {
-    kicker: "BLUE TEAM // EMAIL",
-    title: "Phishing Email Analysis Workbench",
-    desc: "Header authentication analysis (SPF/DKIM/DMARC), IOC extraction, and attachment triage.",
+    name: "phishing-analysis-workbench",
+    desc: "Email header authentication checks (SPF, DKIM, DMARC), IOC extraction, and attachment triage.",
   },
   {
-    kicker: "IDENTITY // WINDOWS",
-    title: "Active Directory Help Desk & Attack Path Labs",
-    desc: "Account lifecycle operations, permission auditing, and Windows AD security fundamentals.",
+    name: "ad-attack-path-lab",
+    desc: "Active Directory account lifecycle operations, permission auditing, and Windows AD security fundamentals.",
   },
   {
-    kicker: "OPERATIONS // MONITORING",
-    title: "NOC Fault Triage & Log Anomaly Labs",
-    desc: "Baseline traffic monitoring, log inspection, and disciplined incident escalation.",
+    name: "noc-fault-triage-lab",
+    desc: "Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.",
   },
 ];
 
 let activeCategory = "all";
 let searchQuery = "";
-let lastFocusedElement = null;
+let statueMode = "ascii";
 
-function mountAsciiArt() {
-  const deityEl = document.getElementById("ascii-deity");
-  const gridEl = document.getElementById("ascii-grid");
-  const colLeftEl = document.getElementById("ascii-col-left");
-  const colRightEl = document.getElementById("ascii-col-right");
-  const dividerEl = document.getElementById("ascii-divider");
+function mountAscii() {
+  const athena = document.getElementById("ascii-athena");
+  const grid = document.getElementById("ascii-grid");
+  const nearL = document.getElementById("ascii-near-left");
+  const nearR = document.getElementById("ascii-near-right");
 
-  if (deityEl) deityEl.textContent = ASCII_DEITY.trim();
-  if (gridEl) gridEl.textContent = ASCII_GRID;
-  if (colLeftEl) colLeftEl.textContent = ASCII_COLUMN.trim();
-  if (colRightEl) colRightEl.textContent = ASCII_COLUMN.trim();
-  if (dividerEl) dividerEl.textContent = ASCII_DIVIDER.trim();
+  if (athena) athena.textContent = ASCII_ATHENA;
+  if (grid) grid.textContent = ASCII_GRID;
+  if (nearL) nearL.textContent = ASCII_COLUMN_EDGE;
+  if (nearR) nearR.textContent = ASCII_COLUMN_EDGE;
 }
 
-function initParallax() {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
+function initScrollAndParallax() {
+  const header = document.getElementById("corner-header");
+  const cover = document.getElementById("cover");
+  const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    new URLSearchParams(window.location.search).get("reducedMotion") === "1";
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
-  const layers = Array.from(document.querySelectorAll("[data-depth]"));
-  if (!layers.length) return;
-
+  const planes = Array.from(document.querySelectorAll("[data-depth]"));
   let scrollY = window.scrollY;
-  let pointerX = 0;
-  let pointerY = 0;
+  let px = 0;
+  let py = 0;
   let rafId = null;
+
+  const updateHeader = () => {
+    if (!header) return;
+    const show = scrollY > 72;
+    header.classList.toggle("visible", show);
+    if (show) {
+      header.removeAttribute("inert");
+    } else {
+      header.setAttribute("inert", "");
+    }
+  };
 
   const render = () => {
     rafId = null;
-    for (const layer of layers) {
-      const depth = parseFloat(layer.dataset.depth || "0");
-      const translateY = scrollY * depth * 0.28 + pointerY * depth * 18;
-      const translateX = pointerX * depth * 22;
-      layer.style.transform = `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0)`;
+    updateHeader();
+    if (reducedMotion || !cover) return;
+
+    const coverH = cover.offsetHeight || window.innerHeight;
+    if (scrollY > coverH * 1.15) return;
+
+    for (const plane of planes) {
+      const depth = parseFloat(plane.dataset.depth || "0");
+      // Opposing pointer parallax on foreground (z-near) vs midground/scene
+      const dir = depth > 0.75 ? -1 : 1;
+      const ty = scrollY * depth * 0.34 + py * depth * 20 * dir;
+      const tx = px * depth * 26 * dir;
+      plane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
     }
   };
 
@@ -159,32 +170,36 @@ function initParallax() {
     { passive: true }
   );
 
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      pointerX = e.clientX / window.innerWidth - 0.5;
-      pointerY = e.clientY / window.innerHeight - 0.5;
-      schedule();
-    },
-    { passive: true }
-  );
+  if (!coarsePointer && !reducedMotion) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        px = e.clientX / window.innerWidth - 0.5;
+        py = e.clientY / window.innerHeight - 0.5;
+        schedule();
+      },
+      { passive: true }
+    );
+  }
+
+  updateHeader();
 }
 
-function initTheme() {
-  const btn = document.getElementById("theme-toggle");
-  const saved = localStorage.getItem("theme");
-  if (saved === "light") {
+function initToggles() {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light") {
     document.documentElement.setAttribute("data-theme", "light");
   }
 
-  const syncLabel = () => {
+  const syncThemeUI = () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    if (btn) btn.textContent = isLight ? "[ NOIR ]" : "[ PAPER ]";
+    const headerBtn = document.getElementById("theme-toggle");
+    const coverBtn = document.getElementById("cover-theme-toggle");
+    if (headerBtn) headerBtn.textContent = isLight ? "noir" : "paper";
+    if (coverBtn) coverBtn.textContent = isLight ? "theme: paper" : "theme: noir";
   };
 
-  syncLabel();
-
-  btn?.addEventListener("click", () => {
+  const toggleTheme = () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     if (isLight) {
       document.documentElement.removeAttribute("data-theme");
@@ -193,71 +208,86 @@ function initTheme() {
       document.documentElement.setAttribute("data-theme", "light");
       localStorage.setItem("theme", "light");
     }
-    syncLabel();
-  });
+    syncThemeUI();
+  };
+
+  const syncMediumUI = () => {
+    const asciiEl = document.getElementById("ascii-athena");
+    const marbleEl = document.getElementById("marble-athena");
+    const headerBtn = document.getElementById("medium-toggle");
+    const coverBtn = document.getElementById("cover-medium-toggle");
+    const isMarble = statueMode === "marble";
+    if (asciiEl) asciiEl.hidden = isMarble;
+    if (marbleEl) marbleEl.hidden = !isMarble;
+    if (headerBtn) headerBtn.textContent = isMarble ? "ascii" : "marble";
+    if (coverBtn) coverBtn.textContent = isMarble ? "view: marble" : "view: ascii";
+  };
+
+  const toggleMedium = () => {
+    statueMode = statueMode === "ascii" ? "marble" : "ascii";
+    syncMediumUI();
+  };
+
+  syncThemeUI();
+  syncMediumUI();
+
+  document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("cover-theme-toggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("medium-toggle")?.addEventListener("click", toggleMedium);
+  document.getElementById("cover-medium-toggle")?.addEventListener("click", toggleMedium);
 }
 
-function renderDossierList() {
-  const listEl = document.getElementById("dossier-list");
-  const countEl = document.getElementById("dossier-count");
+function renderWriteups() {
+  const listEl = document.getElementById("writeup-list");
   if (!listEl) return;
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = WRITEUPS.filter((item) => {
-    const matchesCat = activeCategory === "all" || item.category === activeCategory;
-    if (!matchesCat) return false;
+    if (activeCategory !== "all" && item.category !== activeCategory) return false;
     if (!q) return true;
-    const haystack = `${item.title} ${item.summary} ${item.tags.join(" ")} ${item.platform}`.toLowerCase();
-    return haystack.includes(q);
+    return `${item.title} ${item.summary} ${item.meta} ${item.category}`.toLowerCase().includes(q);
   });
 
-  if (countEl) {
-    countEl.textContent = `${String(filtered.length).padStart(2, "0")} / ${String(WRITEUPS.length).padStart(2, "0")} ENTRIES`;
-  }
-
   if (filtered.length === 0) {
-    listEl.innerHTML = `<li class="empty-state" role="status">NO MATCHING DOSSIERS FOUND // CLEAR FILTER OR SEARCH QUERY</li>`;
+    listEl.innerHTML = `<li class="ledger-empty" role="status">No matching write-ups. Clear the filter or search term.</li>`;
     return;
   }
 
   listEl.innerHTML = filtered
-    .map((item, idx) => {
-      const num = String(idx + 1).padStart(2, "0");
-      const tagsHtml = item.tags.map((t) => `<span class="tag">${t}</span>`).join("");
-      return `
-        <li class="dossier-item">
-          <button type="button" class="dossier-btn" data-open-id="${item.id}">
-            <span class="dossier-num">${num}</span>
-            <span>
-              <span class="dossier-name">${item.title}</span>
-              <span class="dossier-summary">${item.summary}</span>
-            </span>
-            <span class="dossier-tags">${tagsHtml}</span>
-            <span class="dossier-arrow" aria-hidden="true">READ →</span>
-          </button>
-        </li>
-      `;
-    })
+    .map(
+      (item) => `
+      <li class="ledger-row">
+        <button type="button" class="ledger-trigger" data-open-id="${item.id}">
+          <span class="ledger-date">${item.date}</span>
+          <span class="ledger-cat">${item.category}</span>
+          <span>
+            <span class="ledger-title">${item.title}</span>
+            <span class="ledger-desc">${item.summary}</span>
+          </span>
+          <span class="ledger-meta">${item.meta}</span>
+        </button>
+      </li>
+    `
+    )
     .join("");
 
   listEl.querySelectorAll("[data-open-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-open-id");
-      if (id) openDossier(id);
+      if (id) openReader(id);
     });
   });
 }
 
-function renderCompanionLabs() {
-  const grid = document.getElementById("labs-grid");
-  if (!grid) return;
-  grid.innerHTML = COMPANION_LABS.map(
+function renderLabs() {
+  const listEl = document.getElementById("labs-list");
+  if (!listEl) return;
+  listEl.innerHTML = COMPANION_LABS.map(
     (lab) => `
-      <article class="lab-card">
-        <p class="lab-card-kicker">${lab.kicker}</p>
-        <h3>${lab.title}</h3>
-        <p>${lab.desc}</p>
-      </article>
+      <li class="ledger-row ledger-static">
+        <span class="ledger-title">${lab.name}</span>
+        <span class="ledger-desc">${lab.desc}</span>
+      </li>
     `
   ).join("");
 }
@@ -265,32 +295,24 @@ function renderCompanionLabs() {
 function transformAlerts(html) {
   return html.replace(
     /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*<br\s*\/?>/gi,
-    (_, kind) => `<blockquote><p><strong>[${kind.toUpperCase()}]</strong><br>`
+    (_, kind) => `<blockquote><p><strong>${kind.toUpperCase()}</strong><br>`
   );
 }
 
-async function openDossier(id, pushHash = true) {
+async function openReader(id, pushHash = true) {
   const item = WRITEUPS.find((w) => w.id === id);
-  if (!item) return;
-
-  const overlay = document.getElementById("reader-overlay");
+  const dialog = document.getElementById("reader-dialog");
   const contentEl = document.getElementById("reader-content");
   const pathEl = document.getElementById("reader-path");
   const rawLink = document.getElementById("reader-raw-link");
-  const closeBtn = document.getElementById("reader-close");
+  if (!item || !dialog || !contentEl) return;
 
-  if (!overlay || !contentEl) return;
-
-  lastFocusedElement = document.activeElement;
-  overlay.classList.add("open");
-  overlay.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  overlay.scrollTop = 0;
-
-  if (pathEl) pathEl.textContent = `./${item.path}`;
+  if (pathEl) pathEl.textContent = item.path;
   if (rawLink) rawLink.setAttribute("href", `./${item.path}`);
+  contentEl.innerHTML = `<p class="ledger-empty">Loading ${item.path}...</p>`;
 
-  contentEl.innerHTML = `<p style="font-family:var(--font-mono);color:var(--fg-muted)">LOADING DOSSIER // ${item.path}...</p>`;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 
   if (pushHash && window.location.hash !== `#${item.id}`) {
     history.pushState(null, "", `#${item.id}`);
@@ -300,33 +322,27 @@ async function openDossier(id, pushHash = true) {
     const res = await fetch(`./${item.path}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     let md = await res.text();
-    // Fix relative asset paths for root index.html rendering
     md = md.replace(/\(\.\.\/assets\//g, "(./assets/");
-    // Rewrite internal cross-writeup markdown links to hash links
     md = md.replace(/\]\(\.\.\/(web|soc-blue-team|osint-ai)\/([^)]+)\.md\)/g, "](#$1/$2)");
     md = md.replace(/\]\(\.\/([^)]+)\.md\)/g, `](#${item.path.split("/")[0]}/$1)`);
 
     if (window.marked) {
-      let html = window.marked.parse(md);
-      html = transformAlerts(html);
-      contentEl.innerHTML = html;
-
-      // Render Mermaid blocks cleanly in monochrome
+      contentEl.innerHTML = transformAlerts(window.marked.parse(md));
       const mermaidBlocks = contentEl.querySelectorAll("pre code.language-mermaid");
       if (mermaidBlocks.length && window.mermaid) {
         mermaidBlocks.forEach((codeEl) => {
-          const container = document.createElement("div");
-          container.className = "mermaid";
-          container.textContent = codeEl.textContent || "";
-          codeEl.parentElement?.replaceWith(container);
+          const box = document.createElement("div");
+          box.className = "mermaid";
+          box.textContent = codeEl.textContent || "";
+          codeEl.parentElement?.replaceWith(box);
         });
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
         window.mermaid.initialize({
           startOnLoad: false,
           theme: isLight ? "neutral" : "dark",
           themeVariables: isLight
-            ? { primaryColor: "#ecece8", primaryTextColor: "#0b0b0b", lineColor: "#404040" }
-            : { primaryColor: "#161616", primaryTextColor: "#f2f2f2", lineColor: "#888888", primaryBorderColor: "#525252" },
+            ? { primaryColor: "#e6e5de", primaryTextColor: "#121210", lineColor: "#52514c" }
+            : { primaryColor: "#191919", primaryTextColor: "#eeede8", lineColor: "#989791", primaryBorderColor: "#464642" },
         });
         await window.mermaid.run({ nodes: contentEl.querySelectorAll(".mermaid") });
       }
@@ -337,87 +353,63 @@ async function openDossier(id, pushHash = true) {
       contentEl.appendChild(pre);
     }
   } catch (err) {
-    contentEl.innerHTML = `
-      <div class="empty-state">
-        <p>FAILED TO LOAD ${item.path} (${err.message}).</p>
-        <p><a href="./${item.path}">Open raw Markdown file directly</a></p>
-      </div>
-    `;
-  }
-
-  closeBtn?.focus();
-}
-
-function closeDossier(updateHash = true) {
-  const overlay = document.getElementById("reader-overlay");
-  if (!overlay || !overlay.classList.contains("open")) return;
-  overlay.classList.remove("open");
-  overlay.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-
-  if (updateHash && window.location.hash) {
-    history.pushState(null, "", window.location.pathname + window.location.search);
-  }
-  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-    lastFocusedElement.focus();
+    contentEl.innerHTML = `<p class="ledger-empty">Could not load ${item.path} (${err.message}). <a href="./${item.path}">Open raw file</a>.</p>`;
   }
 }
 
-function initControls() {
+function initFiltersAndDialog() {
   document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCategory = btn.getAttribute("data-filter") || "all";
       document.querySelectorAll("[data-filter]").forEach((b) => {
         b.setAttribute("aria-pressed", String(b === btn));
       });
-      renderDossierList();
+      renderWriteups();
     });
   });
 
-  const searchInput = document.getElementById("dossier-search");
+  const searchInput = document.getElementById("writeup-search");
   searchInput?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
-    renderDossierList();
+    renderWriteups();
   });
 
-  document.getElementById("reader-close")?.addEventListener("click", () => closeDossier());
+  const dialog = document.getElementById("reader-dialog");
+  document.getElementById("reader-close")?.addEventListener("click", () => dialog?.close());
 
-  document.getElementById("reader-overlay")?.addEventListener("click", (e) => {
-    if (e.target.id === "reader-overlay") closeDossier();
+  dialog?.addEventListener("close", () => {
+    if (window.location.hash) {
+      history.pushState(null, "", window.location.pathname + window.location.search);
+    }
   });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeDossier();
-    } else if (e.key === "/" && document.activeElement !== searchInput) {
-      const overlayOpen = document.getElementById("reader-overlay")?.classList.contains("open");
-      if (!overlayOpen && searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-      }
+    if (e.key === "/" && !dialog?.open && document.activeElement !== searchInput && searchInput) {
+      e.preventDefault();
+      searchInput.focus();
     }
   });
 
   window.addEventListener("hashchange", () => {
     const hashId = window.location.hash.replace(/^#/, "");
     if (WRITEUPS.some((w) => w.id === hashId)) {
-      openDossier(hashId, false);
-    } else if (!hashId) {
-      closeDossier(false);
+      openReader(hashId, false);
+    } else if (!hashId && dialog?.open) {
+      dialog.close();
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  mountAsciiArt();
-  initTheme();
-  initParallax();
-  renderDossierList();
-  renderCompanionLabs();
-  initControls();
+  mountAscii();
+  initToggles();
+  initScrollAndParallax();
+  renderWriteups();
+  renderLabs();
+  initFiltersAndDialog();
 
   const initialHash = window.location.hash.replace(/^#/, "");
   if (WRITEUPS.some((w) => w.id === initialHash)) {
-    openDossier(initialHash, false);
+    openReader(initialHash, false);
   }
 });
