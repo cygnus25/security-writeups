@@ -69,7 +69,7 @@ security-writeups/
 ├── web/                        # Web exploitation, recon, SQLi, race conditions
 ├── soc-blue-team/              # SOC triage, SIEM, log analysis, incident response
 ├── osint-ai/                   # OSINT / SOCMINT investigations & LLM security
-├── assets/                     # Evidence screenshots, Athena cutout & README banners
+├── assets/                     # Evidence screenshots, Artemis cutout & README banners
 └── scripts/
     └── sync_from_obsidian.py   # Exports Obsidian notes & wraps flags in spoilers
 ```
