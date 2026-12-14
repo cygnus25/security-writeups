@@ -764,16 +764,27 @@ a:hover {
 }
 
 .markdown-body details {
-  border: 1px solid var(--border);
-  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  padding: var(--space-2) var(--space-3);
   background: var(--bg-elevated);
-  margin: var(--space-4) 0;
+  margin: var(--space-3) 0;
+}
+
+.markdown-body details[open] {
+  border-color: var(--fg);
 }
 
 .markdown-body summary {
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.markdown-body summary:hover {
+  color: var(--accent);
 }
 
 .mermaid {

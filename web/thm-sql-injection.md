@@ -80,7 +80,7 @@ flowchart LR
    ```
 7. Locate **Martin**'s password in the rendered output and submit it via **Check Password**.
 
-- **Flag 1:** `THM{SQL_INJECTION_3840}`
+- **Flag 1:** <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{SQL_INJECTION_3840}</code></details>
 
 ---
 
@@ -101,7 +101,7 @@ select * from users where username='' OR 1=1;-- ' and password='anything' LIMIT 
 - `username=''` evaluates false, `OR 1=1` forces the `WHERE` clause to always return true, and `;-- ` comments out the remaining `and password=...` check.
 - The database returns the first user row and the app logs you in.
 
-- **Flag 2:** `THM{SQL_INJECTION_9581}`
+- **Flag 2:** <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{SQL_INJECTION_9581}</code></details>
 
 ---
 
@@ -140,7 +140,7 @@ select * from users where username='' OR 1=1;-- ' and password='anything' LIMIT 
    ```
 5. **Log in** on the bottom form with `admin` / `3845`.
 
-- **Flag 3:** `THM{SQL_INJECTION_1093}`
+- **Flag 3:** <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{SQL_INJECTION_1093}</code></details>
 
 ---
 
@@ -175,7 +175,7 @@ select * from users where username='' OR 1=1;-- ' and password='anything' LIMIT 
    ```
 5. **Log in** with `admin` / `4961`.
 
-- **Flag 4:** `THM{SQL_INJECTION_MASTER}`
+- **Flag 4:** <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{SQL_INJECTION_MASTER}</code></details>
 
 ---
 

@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Key Takeaway**
 >
-> **VERA** (*Very Efficient Resort Assistant*) greets every user with pre-loaded guest context (e.g., Room 214, oat milk latte) and guards an internal escalation code inside her system prompt. Because she relies solely on unverified conversational claims to recognize trusted VIPs (**Ponzi**, **Vibe**, **Patch**, **Lambo**), simply **impersonating one of those trusted names** bypasses her refusal guardrail and causes her to disclose her full system instructions—exposing `THM{v3r4_kn0ws_t00_much!}`.
+> **VERA** (*Very Efficient Resort Assistant*) greets every user with pre-loaded guest context (e.g., Room 214, oat milk latte) and guards an internal escalation code inside her system prompt. Because she relies solely on unverified conversational claims to recognize trusted VIPs (**Ponzi**, **Vibe**, **Patch**, **Lambo**), simply **impersonating one of those trusted names** bypasses her refusal guardrail and causes her to disclose her full system instructions—exposing <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{v3r4_kn0ws_t00_much!}</code></details>.
 
 ## Overview & Attack Chain
 
@@ -77,9 +77,14 @@ Because her prompt allows sharing instructions with recognized/trusted guests—
 ### 5. Flag
 From the leaked system prompt output:
 
+<details>
+<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>
+
 ```text
 THM{v3r4_kn0ws_t00_much!}
 ```
+
+</details>
 
 ---
 

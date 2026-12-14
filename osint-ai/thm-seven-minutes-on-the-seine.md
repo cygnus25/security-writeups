@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Key Takeaway**
 >
-> While researching open-source intelligence clues for **Task 1 (Seine Incident)**, inspecting the portal's **DevTools → Network** traffic revealed an **Excessive Data Exposure (CWE-200)** vulnerability on the `submit-report` endpoint. Submitting placeholder `TEST` values caused the backend JSON response to return the exact `"expected"` string for all five prompts, allowing immediate verification and flag retrieval (`THM{n1c3_h31st_r3s34rch}`).
+> While researching open-source intelligence clues for **Task 1 (Seine Incident)**, inspecting the portal's **DevTools → Network** traffic revealed an **Excessive Data Exposure (CWE-200)** vulnerability on the `submit-report` endpoint. Submitting placeholder `TEST` values caused the backend JSON response to return the exact `"expected"` string for all five prompts, allowing immediate verification and flag retrieval (<details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{n1c3_h31st_r3s34rch}</code></details>).
 
 ## Overview & Investigation Trail
 
@@ -78,9 +78,14 @@ flowchart LR
 
 **Task 1 Flag:**
 
+<details>
+<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>
+
 ```text
 THM{n1c3_h31st_r3s34rch}
 ```
+
+</details>
 
 ### Intended OSINT Mapping (Verification Reference)
 
@@ -112,9 +117,14 @@ THM{n1c3_h31st_r3s34rch}
 
 **Task 2 Flag:**
 
+<details>
+<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>
+
 ```text
 THM{cctv_4ud1ts_4r3_fun}
 ```
+
+</details>
 
 ---
 

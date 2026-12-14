@@ -89,9 +89,14 @@ Visiting `http://10.146.148.136:5000/cupids_secret_vault/administrator` presente
 
 Authentication succeeded, loading the **Admin Dashboard** (*"Welcome, Cupid!"*) and revealing the flag:
 
+<details>
+<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>
+
 ```text
 THM{l0v3_is_in_th3_r0b0ts_txt}
 ```
+
+</details>
 
 ![THM - Hidden Deep Into My Heart - admin-flag](../assets/thm-hidden-deep-into-my-heart-admin-flag.jpg)
 

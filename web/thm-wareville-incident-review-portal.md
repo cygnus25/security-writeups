@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Key Takeaway**
 >
-> Exploited a **Time-of-Check to Time-of-Use (TOCTOU) race condition** in the Wareville Incident Review Portal's token-issuance endpoint (`POST /api/reports/12/issue-token`). By sending 10 concurrent HTTP `POST` requests via Python's `ThreadPoolExecutor`, multiple requests passed the backend's state check before the report was marked as processed—generating duplicate valid investigation tokens and revealing the flag `THM{one_token_too_many}`. **AI can recommend an action, but the backend must enforce security rules atomically under concurrency.**
+> Exploited a **Time-of-Check to Time-of-Use (TOCTOU) race condition** in the Wareville Incident Review Portal's token-issuance endpoint (`POST /api/reports/12/issue-token`). By sending 10 concurrent HTTP `POST` requests via Python's `ThreadPoolExecutor`, multiple requests passed the backend's state check before the report was marked as processed—generating duplicate valid investigation tokens and revealing the flag <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details>. **AI can recommend an action, but the backend must enforce security rules atomically under concurrency.**
 
 ---
 
@@ -13,7 +13,7 @@
 - **Target Endpoint:** `POST http://<MACHINE_IP>/api/reports/12/issue-token`
 - **Primary Vulnerability:** Race Condition (TOCTOU) in state-changing backend logic
 - **Root Cause:** Missing concurrency control between checking token state and marking the report as processed (not the AI classifier)
-- **Flag:** `THM{one_token_too_many}`
+- **Flag:** <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details>
 
 ```mermaid
 sequenceDiagram
@@ -98,7 +98,7 @@ for result in results:
 ### 4. Inspect Results & Retrieve the Flag
 - Refresh the Wareville Incident Review Portal and check the **Token History** table.
 - **Expected behavior:** Exactly **one** valid investigation token issued; all other concurrent requests rejected.
-- **Actual behavior:** Multiple valid investigation tokens are generated for Report `#12`, confirming the race condition and revealing the flag: `THM{one_token_too_many}`.
+- **Actual behavior:** Multiple valid investigation tokens are generated for Report `#12`, confirming the race condition and revealing the flag: <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details>.
 
 ---
 
@@ -155,7 +155,7 @@ To enforce *"One report = one valid token"* safely under concurrent traffic:
 | How many investigation tokens should one report generate? | `One` |
 | What HTTP method is used to issue the token? | `POST` |
 | Is the AI classifier the root cause of this vulnerability (yea/nay)? | `Nay` |
-| What flag is revealed after you generate multiple investigation tokens for the same report? | `THM{one_token_too_many}` |
+| What flag is revealed after you generate multiple investigation tokens for the same report? | <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details> |
 
 </details>
 

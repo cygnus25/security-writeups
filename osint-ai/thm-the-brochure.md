@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Key Takeaway**
 >
-> Byte-level forensics (`exiftool`, PNG chunk inspection, trailing-byte and LSB checks) on `thebrochure.png` yielded no hidden payloads. Instead, reading the **visible text clues** on the promotional graphic led to the resort's Instagram profile (`@thebytelotusresort` / `bytelotusresorts`), whose **Following** list exposed a single hidden concierge account (`@veratheconcierge`) containing three split Base64 fragments that decoded to `THM{V3r@s_aCC0unt_h4s_b33n_f0und!}`.
+> Byte-level forensics (`exiftool`, PNG chunk inspection, trailing-byte and LSB checks) on `thebrochure.png` yielded no hidden payloads. Instead, reading the **visible text clues** on the promotional graphic led to the resort's Instagram profile (`@thebytelotusresort` / `bytelotusresorts`), whose **Following** list exposed a single hidden concierge account (`@veratheconcierge`) containing three split Base64 fragments that decoded to <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{V3r@s_aCC0unt_h4s_b33n_f0und!}</code></details>.
 
 ## Overview & Investigation Trail
 
@@ -96,9 +96,14 @@ print(base64.b64decode("VEhNe1YzckBzX2FDQzB1bnRfaDRzX2IzM25fZjB1bmQhfQ==").decod
 
 **Flag:**
 
+<details>
+<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>
+
 ```text
 THM{V3r@s_aCC0unt_h4s_b33n_f0und!}
 ```
+
+</details>
 
 ---
 

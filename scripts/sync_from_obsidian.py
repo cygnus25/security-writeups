@@ -174,6 +174,33 @@ def convert_wikilinks(text: str, current_subdir: str) -> str:
     return re.sub(r"\[\[([^\]]+)\]\]", replace_link, text)
 
 
+def wrap_flag_spoilers(text: str) -> str:
+    """Wrap THM{...} flags in collapsible <details> spoilers for public GitHub write-ups."""
+    # 1. Standalone fenced code blocks containing only a THM{...} flag
+    text = re.sub(
+        r"```text\r?\n(THM\{[^}\r\n]+\})\r?\n```",
+        r"<details>\n<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>\n\n```text\n\1\n```\n\n</details>",
+        text,
+    )
+    # 2. Inline backtick flags (`THM{...}`) not already inside a fenced code block
+    lines = text.splitlines()
+    out: list[str] = []
+    in_fence = False
+    for line in lines:
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if not in_fence and "`THM{" in line:
+            line = re.sub(
+                r"`(THM\{[^}`]+\})`",
+                r"<details><summary>[ REDACTED // Reveal flag ]</summary><code>\1</code></details>",
+                line,
+            )
+        out.append(line)
+    return "\n".join(out)
+
+
 def clean_footer(text: str) -> str:
     # Remove vault-internal Related: footer line and trailing separator if present
     text = re.sub(r"\n+---\n+Related:.*$", "", text, flags=re.DOTALL)
@@ -200,6 +227,7 @@ def sync(vault_root: Path) -> None:
         content = convert_foldable_callouts(content)
         content = convert_standard_callouts(content)
         content = convert_wikilinks(content, subdir)
+        content = wrap_flag_spoilers(content)
 
         dest_dir = REPO_ROOT / subdir
         dest_dir.mkdir(parents=True, exist_ok=True)
