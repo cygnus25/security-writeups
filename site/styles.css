@@ -330,28 +330,28 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* Single Grounded Right-Column Parallax Figure Frame */
+/* Single Centered Right-Column Parallax Figure Frame */
 .hero-figure {
   position: relative;
   height: 100%;
-  min-height: 500px;
+  min-height: 520px;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   user-select: none;
 }
 
 .figure-grid {
   position: absolute;
-  inset: 1.5rem 0 0;
+  inset: 0;
   background-image: radial-gradient(var(--rule-strong) 1px, transparent 1px);
   background-size: 24px 24px;
   opacity: 0.26;
-  mask-image: radial-gradient(ellipse 72% 72% at 50% 54%, black 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 54%, black 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
   will-change: transform;
   pointer-events: none;
 }
@@ -361,11 +361,11 @@ a {
   z-index: 2;
   width: 100%;
   max-width: 100%;
+  height: min(64svh, 580px);
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding-top: 2rem;
   will-change: transform;
   transition: filter 180ms ease, opacity 180ms ease;
 }
@@ -376,19 +376,22 @@ a {
   opacity: 0.65;
 }
 
+/* Fixed 10px/10px grid scaled cleanly via transform so glyphs never suffer subpixel width inflation */
 .ascii-athena {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(0.3rem, 0.46vw, 0.43rem);
-  line-height: 1.05;
+  font-size: 10px;
+  line-height: 10px;
   letter-spacing: 0;
   color: var(--ink);
   white-space: pre;
   display: block;
+  transform: scale(0.6);
+  transform-origin: center center;
 }
 
 .marble-athena {
-  height: min(72svh, 640px);
+  height: min(62svh, 560px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -850,13 +853,16 @@ a {
     padding: 3rem 0 1rem;
   }
   .hero-figure {
-    min-height: 300px;
+    min-height: 360px;
+  }
+  .figure-plane {
+    height: 360px;
   }
   .ascii-athena {
-    font-size: clamp(0.2rem, 0.85vw, 0.36rem);
+    transform: scale(0.38);
   }
   .marble-athena {
-    height: min(46svh, 400px);
+    height: 340px;
   }
   .ledger-link {
     grid-template-columns: 5.5rem minmax(0, 1fr);
@@ -894,8 +900,11 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
   }
+  .figure-plane {
+    height: 320px;
+  }
   .ascii-athena {
-    font-size: clamp(0.18rem, 0.95vw, 0.28rem);
+    transform: scale(0.34);
   }
   .search-field {
     width: 100%;
