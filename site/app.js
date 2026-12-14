@@ -1,8 +1,4 @@
-import { ASCII_ATHENA, ASCII_GRID } from "./ascii.js";
-
-const ASCII_COLUMN_EDGE = Array.from({ length: 34 }, (_, i) =>
-  i === 0 || i === 33 ? "|===|" : "| : |"
-).join("\n");
+import { ASCII_ATHENA } from "./ascii.js";
 
 const WRITEUPS = [
   {
@@ -100,59 +96,37 @@ const COMPANION_LABS = [
 
 let activeCategory = "all";
 let searchQuery = "";
-let statueMode = "ascii";
+let statueMode = localStorage.getItem("statueMode") === "marble" ? "marble" : "ascii";
 
 function mountAscii() {
   const athena = document.getElementById("ascii-athena");
-  const grid = document.getElementById("ascii-grid");
-  const nearL = document.getElementById("ascii-near-left");
-  const nearR = document.getElementById("ascii-near-right");
-
   if (athena) athena.textContent = ASCII_ATHENA;
-  if (grid) grid.textContent = ASCII_GRID;
-  if (nearL) nearL.textContent = ASCII_COLUMN_EDGE;
-  if (nearR) nearR.textContent = ASCII_COLUMN_EDGE;
 }
 
-function initScrollAndParallax() {
-  const header = document.getElementById("corner-header");
-  const cover = document.getElementById("cover");
+function initParallax() {
   const reducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     new URLSearchParams(window.location.search).get("reducedMotion") === "1";
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  if (reducedMotion) return;
 
   const planes = Array.from(document.querySelectorAll("[data-depth]"));
+  const hero = document.querySelector(".hero");
+  if (!planes.length || !hero) return;
+
   let scrollY = window.scrollY;
   let px = 0;
   let py = 0;
   let rafId = null;
 
-  const updateHeader = () => {
-    if (!header) return;
-    const show = scrollY > 72;
-    header.classList.toggle("visible", show);
-    if (show) {
-      header.removeAttribute("inert");
-    } else {
-      header.setAttribute("inert", "");
-    }
-  };
-
   const render = () => {
     rafId = null;
-    updateHeader();
-    if (reducedMotion || !cover) return;
-
-    const coverH = cover.offsetHeight || window.innerHeight;
-    if (scrollY > coverH * 1.15) return;
+    if (scrollY > (hero.offsetHeight || 740) * 1.25) return;
 
     for (const plane of planes) {
       const depth = parseFloat(plane.dataset.depth || "0");
-      // Opposing pointer parallax on foreground (z-near) vs midground/scene
-      const dir = depth > 0.75 ? -1 : 1;
-      const ty = scrollY * depth * 0.34 + py * depth * 20 * dir;
-      const tx = px * depth * 26 * dir;
+      const ty = scrollY * depth * 0.22 + py * depth * 16;
+      const tx = px * depth * 18;
       plane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
     }
   };
@@ -170,7 +144,7 @@ function initScrollAndParallax() {
     { passive: true }
   );
 
-  if (!coarsePointer && !reducedMotion) {
+  if (!coarsePointer) {
     window.addEventListener(
       "pointermove",
       (e) => {
@@ -181,25 +155,34 @@ function initScrollAndParallax() {
       { passive: true }
     );
   }
-
-  updateHeader();
 }
 
 function initToggles() {
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "light") {
+  if (localStorage.getItem("theme") === "light") {
     document.documentElement.setAttribute("data-theme", "light");
   }
 
-  const syncThemeUI = () => {
+  const themeBtn = document.getElementById("theme-toggle");
+  const mediumBtn = document.getElementById("medium-toggle");
+
+  const syncTheme = () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const headerBtn = document.getElementById("theme-toggle");
-    const coverBtn = document.getElementById("cover-theme-toggle");
-    if (headerBtn) headerBtn.textContent = isLight ? "noir" : "paper";
-    if (coverBtn) coverBtn.textContent = isLight ? "theme: paper" : "theme: noir";
+    if (themeBtn) themeBtn.textContent = isLight ? "theme: paper" : "theme: noir";
   };
 
-  const toggleTheme = () => {
+  const syncMedium = () => {
+    const asciiEl = document.getElementById("ascii-athena");
+    const marbleEl = document.getElementById("marble-athena");
+    const isMarble = statueMode === "marble";
+    if (asciiEl) asciiEl.hidden = isMarble;
+    if (marbleEl) marbleEl.hidden = !isMarble;
+    if (mediumBtn) mediumBtn.textContent = isMarble ? "view: marble" : "view: ascii";
+  };
+
+  syncTheme();
+  syncMedium();
+
+  themeBtn?.addEventListener("click", () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     if (isLight) {
       document.documentElement.removeAttribute("data-theme");
@@ -208,33 +191,14 @@ function initToggles() {
       document.documentElement.setAttribute("data-theme", "light");
       localStorage.setItem("theme", "light");
     }
-    syncThemeUI();
-  };
+    syncTheme();
+  });
 
-  const syncMediumUI = () => {
-    const asciiEl = document.getElementById("ascii-athena");
-    const marbleEl = document.getElementById("marble-athena");
-    const headerBtn = document.getElementById("medium-toggle");
-    const coverBtn = document.getElementById("cover-medium-toggle");
-    const isMarble = statueMode === "marble";
-    if (asciiEl) asciiEl.hidden = isMarble;
-    if (marbleEl) marbleEl.hidden = !isMarble;
-    if (headerBtn) headerBtn.textContent = isMarble ? "ascii" : "marble";
-    if (coverBtn) coverBtn.textContent = isMarble ? "view: marble" : "view: ascii";
-  };
-
-  const toggleMedium = () => {
+  mediumBtn?.addEventListener("click", () => {
     statueMode = statueMode === "ascii" ? "marble" : "ascii";
-    syncMediumUI();
-  };
-
-  syncThemeUI();
-  syncMediumUI();
-
-  document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-  document.getElementById("cover-theme-toggle")?.addEventListener("click", toggleTheme);
-  document.getElementById("medium-toggle")?.addEventListener("click", toggleMedium);
-  document.getElementById("cover-medium-toggle")?.addEventListener("click", toggleMedium);
+    localStorage.setItem("statueMode", statueMode);
+    syncMedium();
+  });
 }
 
 function renderWriteups() {
@@ -341,8 +305,8 @@ async function openReader(id, pushHash = true) {
           startOnLoad: false,
           theme: isLight ? "neutral" : "dark",
           themeVariables: isLight
-            ? { primaryColor: "#e6e5de", primaryTextColor: "#121210", lineColor: "#52514c" }
-            : { primaryColor: "#191919", primaryTextColor: "#eeede8", lineColor: "#989791", primaryBorderColor: "#464642" },
+            ? { primaryColor: "#e8e7e0", primaryTextColor: "#121210", lineColor: "#52514c" }
+            : { primaryColor: "#181816", primaryTextColor: "#eeede8", lineColor: "#989791", primaryBorderColor: "#43433e" },
         });
         await window.mermaid.run({ nodes: contentEl.querySelectorAll(".mermaid") });
       }
@@ -403,7 +367,7 @@ function initFiltersAndDialog() {
 document.addEventListener("DOMContentLoaded", () => {
   mountAscii();
   initToggles();
-  initScrollAndParallax();
+  initParallax();
   renderWriteups();
   renderLabs();
   initFiltersAndDialog();

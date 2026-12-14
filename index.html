@@ -13,55 +13,59 @@
 <body>
   <a class="skip-link" href="#writeups">Skip to write-ups</a>
 
-  <!-- Bar-free corner header: hidden at p = 0, revealed cleanly on scroll -->
-  <header id="corner-header" class="corner-header" inert>
-    <a class="wordmark" href="#cover">yser</a>
-    <div class="corner-actions">
-      <button type="button" id="medium-toggle" class="corner-btn" aria-label="Switch statue between ASCII and marble">marble</button>
-      <button type="button" id="theme-toggle" class="corner-btn" aria-label="Invert light and dark theme">paper</button>
-      <a class="corner-btn" href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">github</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top">yser</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#writeups">write-ups</a>
+        <a href="#labs">labs</a>
+        <a href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">github</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <button type="button" id="medium-toggle" class="nav-toggle" aria-label="Switch statue between ASCII and marble">view: ascii</button>
+        <button type="button" id="theme-toggle" class="nav-toggle" aria-label="Switch between dark and light monochrome theme">theme: noir</button>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Full-Bleed Opening Cover: 3 Depth Planes + Z-Sandwiched Monumental Title -->
-    <section id="cover" class="cover-stage" aria-label="Opening cover">
-      <!-- z-scene: far monochrome ASCII coordinate plane -->
-      <div class="plane plane-scene" data-depth="0.16" aria-hidden="true">
-        <pre id="ascii-grid" class="ascii-grid"></pre>
-      </div>
+  <main id="top">
+    <!-- Balanced 2-Column Editorial Hero with Single Grounded Parallax Figure -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">Security<br />Write-Ups</h1>
+          <p class="hero-lead">
+            TryHackMe labs, web recon, and SOC triage notes by Yser in Auckland. Every write-up pairs the attack path with detection and remediation.
+          </p>
+          <dl class="hero-facts">
+            <div>
+              <dt>Archive</dt>
+              <dd id="fact-count">8 notes</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Web, SOC, OSINT &amp; AI</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>AUT, Auckland NZ</dd>
+            </div>
+          </dl>
+        </div>
 
-      <!-- z-title: monumental cover typography sandwiched BEHIND Athena -->
-      <div class="plane plane-title" data-depth="0.30">
-        <h1 class="cover-title">SECURITY<br />WRITE-UPS</h1>
-      </div>
-
-      <!-- z-mid: grounded Athena bust (ASCII by default, toggleable to transparent marble WebP) -->
-      <div class="plane plane-mid" data-depth="0.58" aria-hidden="true">
-        <pre id="ascii-athena" class="ascii-athena"></pre>
-        <img
-          id="marble-athena"
-          class="marble-athena"
-          src="./assets/athena-bust.webp"
-          alt=""
-          hidden
-        />
-      </div>
-
-      <!-- z-near: close-up outer-margin architectural framing drifting 2x faster -->
-      <div class="plane plane-near" data-depth="0.92" aria-hidden="true">
-        <pre id="ascii-near-left" class="ascii-near"></pre>
-        <pre id="ascii-near-right" class="ascii-near"></pre>
-      </div>
-
-      <!-- Calm lower-left copy pocket with generous inset margin -->
-      <div class="cover-copy">
-        <p class="cover-lead">
-          TryHackMe labs, web recon, and SOC triage notes by Yser in Auckland. Every write-up pairs the attack path with detection and remediation.
-        </p>
-        <div class="cover-controls">
-          <button type="button" id="cover-medium-toggle" class="inline-switch">view: ascii</button>
-          <button type="button" id="cover-theme-toggle" class="inline-switch">theme: noir</button>
+        <div class="hero-figure" aria-hidden="true">
+          <div class="figure-grid" data-depth="0.18"></div>
+          <div class="figure-plane" data-depth="0.55">
+            <pre id="ascii-athena" class="ascii-athena"></pre>
+            <img
+              id="marble-athena"
+              class="marble-athena"
+              src="./assets/athena-bust.webp"
+              alt=""
+              width="584"
+              height="1035"
+              hidden
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -98,7 +102,7 @@
         <p class="band-note">Standalone blue-team and IT operations workbenches built alongside these write-ups.</p>
       </div>
 
-      <ul id="labs-list" class="ledger ledger-compact" role="list"></ul>
+      <ul id="labs-list" class="ledger" role="list"></ul>
     </section>
   </main>
 
@@ -115,8 +119,8 @@
       <div class="reader-bar">
         <span id="reader-path" class="reader-path"></span>
         <div class="reader-actions">
-          <a id="reader-raw-link" class="corner-btn" href="#" target="_blank" rel="noopener noreferrer">raw .md</a>
-          <button type="button" id="reader-close" class="corner-btn corner-btn-solid">close</button>
+          <a id="reader-raw-link" class="action-btn" href="#" target="_blank" rel="noopener noreferrer">raw .md</a>
+          <button type="button" id="reader-close" class="action-btn action-btn-solid">close</button>
         </div>
       </div>
       <article id="reader-content" class="markdown-body"></article>
