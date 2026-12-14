@@ -377,21 +377,21 @@ a {
 }
 
 /* SVG grid: glyph positions are fixed by the viewBox, so proportions never stretch */
-.ascii-artemis {
+.ascii-athena {
   display: block;
   height: 100%;
   width: 100%;
   overflow: visible;
 }
 
-.ascii-artemis text {
+.ascii-athena text {
   font-family: var(--font-mono);
   font-size: 10px;
   fill: var(--ink);
   text-anchor: middle;
 }
 
-.marble-artemis {
+.marble-athena {
   height: min(62svh, 560px);
   width: auto;
   max-width: 100%;
@@ -400,7 +400,7 @@ a {
   filter: contrast(1.05);
 }
 
-[data-theme="light"] .marble-artemis {
+[data-theme="light"] .marble-athena {
   filter: invert(1) contrast(1.06);
 }
 
@@ -859,7 +859,7 @@ a {
   .figure-plane {
     height: 360px;
   }
-  .marble-artemis {
+  .marble-athena {
     height: 340px;
   }
   .ledger-link {

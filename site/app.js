@@ -1,4 +1,4 @@
-import { ASCII_ARTEMIS } from "./ascii.js?v=20261215b";
+import { ASCII_ATHENA } from "./ascii.js?v=20261215";
 
 const WRITEUPS = [
   {
@@ -141,12 +141,12 @@ function syncQueryUrl() {
  * Positions come from the grid, not from the font's advance width, so the
  * bust keeps its true proportions at any zoom, DPI scaling, or fallback font. */
 function mountAscii() {
-  const svg = document.getElementById("ascii-artemis");
+  const svg = document.getElementById("ascii-athena");
   if (!svg) return;
 
   const CELL_W = 6;
   const CELL_H = 10;
-  const rows = ASCII_ARTEMIS.split("\n");
+  const rows = ASCII_ATHENA.split("\n");
   const cols = Math.max(...rows.map((r) => r.length));
   const esc = (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c);
 
@@ -262,8 +262,8 @@ function initToggles() {
   };
 
   const applyMedium = (animate) => {
-    const asciiEl = document.getElementById("ascii-artemis");
-    const marbleEl = document.getElementById("marble-artemis");
+    const asciiEl = document.getElementById("ascii-athena");
+    const marbleEl = document.getElementById("marble-athena");
     const isMarble = statueMode === "marble";
     if (mediumBtn) mediumBtn.textContent = isMarble ? "Marble" : "ASCII";
 
