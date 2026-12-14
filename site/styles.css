@@ -379,9 +379,9 @@ a {
 .ascii-athena {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(0.32rem, 0.54vw, 0.48rem);
-  line-height: 1.02;
-  letter-spacing: 0.02em;
+  font-size: clamp(0.3rem, 0.46vw, 0.43rem);
+  line-height: 1.05;
+  letter-spacing: 0;
   color: var(--ink);
   white-space: pre;
   display: block;
