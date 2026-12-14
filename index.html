@@ -2,60 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>yser - Security Write-Ups</title>
-  <meta name="description" content="TryHackMe write-ups, web exploitation walkthroughs, and SOC detection notes by Yser." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>yser — Security Write-Ups</title>
+  <meta name="description" content="TryHackMe write-ups, web exploitation walkthroughs, and SOC detection notes by Yser in Auckland, NZ." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:title" content="yser — Security Write-Ups" />
+  <meta property="og:description" content="Hands-on TryHackMe investigations, web recon, and SOC triage notes with OWASP and MITRE ATT&CK mapping." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./site/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#writeups">Skip to write-ups</a>
+  <a class="skip-link" href="#writeups">Skip to Write-Ups</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="#top">yser</a>
+      <a class="wordmark" href="#top" translate="no">yser</a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#writeups">write-ups</a>
-        <a href="#labs">labs</a>
-        <a href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="#writeups">Write-Ups</a>
+        <a href="#labs">Defensive Labs</a>
+        <a href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="nav-sep" aria-hidden="true">/</span>
-        <button type="button" id="medium-toggle" class="nav-toggle" aria-label="Switch statue between ASCII and marble">view: ascii</button>
-        <button type="button" id="theme-toggle" class="nav-toggle" aria-label="Switch between dark and light monochrome theme">theme: noir</button>
+        <button type="button" id="medium-toggle" class="nav-toggle" aria-label="Switch statue view between ASCII and marble">ASCII</button>
+        <button type="button" id="theme-toggle" class="nav-toggle" aria-label="Switch between dark noir and light paper theme">Noir</button>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Balanced 2-Column Editorial Hero with Single Grounded Parallax Figure -->
+    <!-- Hero: 1120px Swiss Editorial Grid + Spring-Damped Athena Figure -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1 class="hero-title">Security<br />Write-Ups</h1>
-          <p class="hero-lead">
-            TryHackMe labs, web recon, and SOC triage notes by Yser in Auckland. Every write-up pairs the attack path with detection and remediation.
+          <h1 class="hero-title enter-item" style="--enter-delay: 0ms">Security<br />Write-Ups</h1>
+          <p class="hero-lead enter-item" style="--enter-delay: 55ms">
+            TryHackMe labs, web exploitation walkthroughs, and SOC triage notes from Auckland, NZ. Every write-up pairs the attack path with detection rules and hardening.
           </p>
-          <dl class="hero-facts">
+          <div class="hero-actions enter-item" style="--enter-delay: 105ms">
+            <a class="btn btn-primary" href="#writeups">Browse Write-Ups</a>
+            <a class="btn btn-ghost" href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">View Repository</a>
+          </div>
+          <dl class="hero-facts enter-item" style="--enter-delay: 150ms">
             <div>
               <dt>Archive</dt>
-              <dd id="fact-count">8 notes</dd>
+              <dd id="fact-count">8 Notes</dd>
             </div>
             <div>
-              <dt>Focus</dt>
+              <dt>Domains</dt>
               <dd>Web, SOC, OSINT &amp; AI</dd>
             </div>
             <div>
-              <dt>Base</dt>
+              <dt>Location</dt>
               <dd>AUT, Auckland NZ</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero-figure" aria-hidden="true">
-          <div class="figure-grid" data-depth="0.18"></div>
-          <div class="figure-plane" data-depth="0.55">
-            <pre id="ascii-athena" class="ascii-athena"></pre>
+        <div class="hero-figure enter-item" style="--enter-delay: 80ms" aria-hidden="true">
+          <div class="figure-grid" data-depth="0.22"></div>
+          <div id="figure-plane" class="figure-plane" data-depth="0.60">
+            <pre id="ascii-athena" class="ascii-athena" translate="no"></pre>
             <img
               id="marble-athena"
               class="marble-athena"
@@ -63,6 +72,7 @@
               alt=""
               width="584"
               height="1035"
+              fetchpriority="high"
               hidden
             />
           </div>
@@ -73,21 +83,26 @@
     <!-- Write-Up Ledger -->
     <section id="writeups" class="band" aria-labelledby="writeups-heading">
       <div class="band-head">
-        <h2 id="writeups-heading">Write-ups</h2>
+        <div class="band-title-row">
+          <h2 id="writeups-heading">Write-Ups</h2>
+          <span id="result-count" class="result-count" aria-live="polite">8 Notes</span>
+        </div>
         <div class="filter-bar">
           <div class="filter-group" role="group" aria-label="Filter write-ups by category">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">all</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">web</button>
-            <button type="button" class="filter-btn" data-filter="soc" aria-pressed="false">soc</button>
-            <button type="button" class="filter-btn" data-filter="osint-ai" aria-pressed="false">osint &amp; ai</button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-btn" data-filter="soc" aria-pressed="false">SOC</button>
+            <button type="button" class="filter-btn" data-filter="osint-ai" aria-pressed="false">OSINT &amp; AI</button>
           </div>
           <label class="sr-only" for="writeup-search">Search write-ups</label>
           <input
             id="writeup-search"
+            name="q"
             class="search-field"
             type="search"
-            placeholder="filter by tool, CWE, or room"
+            placeholder="Filter by tool, CWE, or room…"
             autocomplete="off"
+            spellcheck="false"
           />
         </div>
       </div>
@@ -95,10 +110,10 @@
       <ul id="writeup-list" class="ledger" role="list"></ul>
     </section>
 
-    <!-- Companion SOC & IT Operations Ledger -->
+    <!-- Companion Defensive Labs -->
     <section id="labs" class="band band-ruled" aria-labelledby="labs-heading">
       <div class="band-head">
-        <h2 id="labs-heading">Defensive labs</h2>
+        <h2 id="labs-heading">Defensive Labs</h2>
         <p class="band-note">Standalone blue-team and IT operations workbenches built alongside these write-ups.</p>
       </div>
 
@@ -108,7 +123,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>yser, Auckland NZ</span>
+      <span translate="no">yser · Auckland, NZ</span>
       <span>All labs completed in authorised training environments.</span>
     </div>
   </footer>
@@ -117,10 +132,10 @@
   <dialog id="reader-dialog" class="reader-dialog" aria-label="Write-up reader">
     <div class="reader-shell">
       <div class="reader-bar">
-        <span id="reader-path" class="reader-path"></span>
+        <span id="reader-path" class="reader-path" translate="no"></span>
         <div class="reader-actions">
-          <a id="reader-raw-link" class="action-btn" href="#" target="_blank" rel="noopener noreferrer">raw .md</a>
-          <button type="button" id="reader-close" class="action-btn action-btn-solid">close</button>
+          <a id="reader-raw-link" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open Raw File</a>
+          <button type="button" id="reader-close" class="btn btn-primary btn-sm">Close Reader</button>
         </div>
       </div>
       <article id="reader-content" class="markdown-body"></article>

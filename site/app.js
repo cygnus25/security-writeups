@@ -5,6 +5,7 @@ const WRITEUPS = [
     id: "web/thm-hidden-deep-into-my-heart",
     path: "web/thm-hidden-deep-into-my-heart.md",
     category: "web",
+    categoryLabel: "Web",
     title: "Hidden Deep Into My Heart (lafb2026e9)",
     summary: "Recursive Gobuster fuzzing and robots.txt credential leak to admin dashboard.",
     meta: "Gobuster, CWE-522, OWASP A05",
@@ -14,6 +15,7 @@ const WRITEUPS = [
     id: "soc-blue-team/thm-wareville-watch",
     path: "soc-blue-team/thm-wareville-watch.md",
     category: "soc",
+    categoryLabel: "SOC",
     title: "Wareville Watch: SOC, SIEM & Alert Triage",
     summary: "Host vs. network log ingestion, timeline triage, and evidence-only shift hand-off.",
     meta: "SIEM, NIST 800-61, L1 Triage",
@@ -23,6 +25,7 @@ const WRITEUPS = [
     id: "web/thm-wareville-incident-review-portal",
     path: "web/thm-wareville-incident-review-portal.md",
     category: "web",
+    categoryLabel: "Web",
     title: "Wareville Incident Review Portal: Race Condition",
     summary: "TOCTOU concurrency window via parallel Python POST requests and atomic remediation.",
     meta: "TOCTOU, CWE-367, OWASP A04",
@@ -32,6 +35,7 @@ const WRITEUPS = [
     id: "web/thm-sql-injection",
     path: "web/thm-sql-injection.md",
     category: "web",
+    categoryLabel: "Web",
     title: "SQL Injection (Levels 1-4)",
     summary: "Union-based extraction, blind auth bypass, boolean oracle, and Referer SLEEP timing.",
     meta: "SQLi, MySQL, CWE-89",
@@ -41,6 +45,7 @@ const WRITEUPS = [
     id: "osint-ai/thm-seven-minutes-on-the-seine",
     path: "osint-ai/thm-seven-minutes-on-the-seine.md",
     category: "osint-ai",
+    categoryLabel: "OSINT & AI",
     title: "Seven Minutes on the Seine: OSINT & API Leak",
     summary: "DevTools Fetch/XHR inspection exposing CWE-200 excessive data alongside OSINT verification.",
     meta: "API Leak, OSINT, CWE-200",
@@ -50,6 +55,7 @@ const WRITEUPS = [
     id: "osint-ai/thm-the-concierge-knows-too-much",
     path: "osint-ai/thm-the-concierge-knows-too-much.md",
     category: "osint-ai",
+    categoryLabel: "OSINT & AI",
     title: "The Concierge Knows Too Much: VERA Prompt Injection",
     summary: "VIP identity spoofing against an LLM concierge to extract system instructions.",
     meta: "LLM01, LLM07, Prompt Injection",
@@ -59,6 +65,7 @@ const WRITEUPS = [
     id: "osint-ai/thm-the-brochure",
     path: "osint-ai/thm-the-brochure.md",
     category: "osint-ai",
+    categoryLabel: "OSINT & AI",
     title: "The Brochure: Byte Lotus SOCMINT",
     summary: "PNG forensics triage pivoting into Instagram graph enumeration and Base64 reassembly.",
     meta: "SOCMINT, exiftool, Base64",
@@ -68,6 +75,7 @@ const WRITEUPS = [
     id: "web/thm-wareville-gazette",
     path: "web/thm-wareville-gazette.md",
     category: "web",
+    categoryLabel: "Web",
     title: "Wareville Gazette: Gobuster & Exposed Config",
     summary: "Single-pass directory and extension scan (-x env) exposing /config.env admin credentials.",
     meta: "Gobuster, CWE-538, T1552.001",
@@ -94,19 +102,51 @@ const COMPANION_LABS = [
   },
 ];
 
-let activeCategory = "all";
-let searchQuery = "";
+const dateFmt = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "2-digit",
+});
+
+function formatDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return dateFmt.format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+const params = new URLSearchParams(window.location.search);
+let activeCategory = ["all", "web", "soc", "osint-ai"].includes(params.get("category") || "")
+  ? params.get("category")
+  : "all";
+let searchQuery = params.get("q") || "";
 let statueMode = localStorage.getItem("statueMode") === "marble" ? "marble" : "ascii";
+
+function syncQueryUrl() {
+  const next = new URLSearchParams(window.location.search);
+  if (activeCategory && activeCategory !== "all") {
+    next.set("category", activeCategory);
+  } else {
+    next.delete("category");
+  }
+  if (searchQuery.trim()) {
+    next.set("q", searchQuery.trim());
+  } else {
+    next.delete("q");
+  }
+  const qs = next.toString();
+  const url = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+  history.replaceState(null, "", url);
+}
 
 function mountAscii() {
   const athena = document.getElementById("ascii-athena");
   if (athena) athena.textContent = ASCII_ATHENA;
 }
 
-function initParallax() {
+/* Spring-damped pointer + scroll parallax (per emil-design-eng: never raw 1:1 mouse jump) */
+function initSpringParallax() {
   const reducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    new URLSearchParams(window.location.search).get("reducedMotion") === "1";
+    params.get("reducedMotion") === "1";
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   if (reducedMotion) return;
 
@@ -114,32 +154,53 @@ function initParallax() {
   const hero = document.querySelector(".hero");
   if (!planes.length || !hero) return;
 
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
   let scrollY = window.scrollY;
-  let px = 0;
-  let py = 0;
+  let heroHeight = hero.offsetHeight || 720;
   let rafId = null;
 
-  const render = () => {
-    rafId = null;
-    if (scrollY > (hero.offsetHeight || 740) * 1.25) return;
+  const tick = () => {
+    const dx = targetX - currentX;
+    const dy = targetY - currentY;
+    currentX += dx * 0.12;
+    currentY += dy * 0.12;
 
-    for (const plane of planes) {
-      const depth = parseFloat(plane.dataset.depth || "0");
-      const ty = scrollY * depth * 0.22 + py * depth * 16;
-      const tx = px * depth * 18;
-      plane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+    if (scrollY <= heroHeight * 1.25) {
+      for (const plane of planes) {
+        const depth = parseFloat(plane.dataset.depth || "0");
+        const ty = scrollY * depth * 0.18 + currentY * depth * 18;
+        const tx = currentX * depth * 20;
+        plane.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+      }
+    }
+
+    if (Math.abs(dx) > 0.0008 || Math.abs(dy) > 0.0008) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = null;
     }
   };
 
-  const schedule = () => {
-    if (!rafId) rafId = window.requestAnimationFrame(render);
+  const wake = () => {
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
   };
 
   window.addEventListener(
     "scroll",
     () => {
       scrollY = window.scrollY;
-      schedule();
+      wake();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    () => {
+      heroHeight = hero.offsetHeight || 720;
     },
     { passive: true }
   );
@@ -148,9 +209,9 @@ function initParallax() {
     window.addEventListener(
       "pointermove",
       (e) => {
-        px = e.clientX / window.innerWidth - 0.5;
-        py = e.clientY / window.innerHeight - 0.5;
-        schedule();
+        targetX = e.clientX / window.innerWidth - 0.5;
+        targetY = e.clientY / window.innerHeight - 0.5;
+        wake();
       },
       { passive: true }
     );
@@ -164,23 +225,40 @@ function initToggles() {
 
   const themeBtn = document.getElementById("theme-toggle");
   const mediumBtn = document.getElementById("medium-toggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const figurePlane = document.getElementById("figure-plane");
 
   const syncTheme = () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    if (themeBtn) themeBtn.textContent = isLight ? "theme: paper" : "theme: noir";
+    if (themeBtn) themeBtn.textContent = isLight ? "Paper" : "Noir";
+    if (themeColorMeta) themeColorMeta.setAttribute("content", isLight ? "#f2f1ec" : "#0a0a0a");
   };
 
-  const syncMedium = () => {
+  const applyMedium = (animate) => {
     const asciiEl = document.getElementById("ascii-athena");
     const marbleEl = document.getElementById("marble-athena");
     const isMarble = statueMode === "marble";
-    if (asciiEl) asciiEl.hidden = isMarble;
-    if (marbleEl) marbleEl.hidden = !isMarble;
-    if (mediumBtn) mediumBtn.textContent = isMarble ? "view: marble" : "view: ascii";
+    if (mediumBtn) mediumBtn.textContent = isMarble ? "Marble" : "ASCII";
+
+    const commit = () => {
+      if (asciiEl) asciiEl.hidden = isMarble;
+      if (marbleEl) marbleEl.hidden = !isMarble;
+    };
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate && figurePlane && !reducedMotion) {
+      figurePlane.classList.add("swapping");
+      window.setTimeout(() => {
+        commit();
+        figurePlane.classList.remove("swapping");
+      }, 95);
+    } else {
+      commit();
+    }
   };
 
   syncTheme();
-  syncMedium();
+  applyMedium(false);
 
   themeBtn?.addEventListener("click", () => {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -197,23 +275,28 @@ function initToggles() {
   mediumBtn?.addEventListener("click", () => {
     statueMode = statueMode === "ascii" ? "marble" : "ascii";
     localStorage.setItem("statueMode", statueMode);
-    syncMedium();
+    applyMedium(true);
   });
 }
 
 function renderWriteups() {
   const listEl = document.getElementById("writeup-list");
+  const countEl = document.getElementById("result-count");
   if (!listEl) return;
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = WRITEUPS.filter((item) => {
     if (activeCategory !== "all" && item.category !== activeCategory) return false;
     if (!q) return true;
-    return `${item.title} ${item.summary} ${item.meta} ${item.category}`.toLowerCase().includes(q);
+    return `${item.title} ${item.summary} ${item.meta} ${item.categoryLabel}`.toLowerCase().includes(q);
   });
 
+  if (countEl) {
+    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Note" : "Notes"}`;
+  }
+
   if (filtered.length === 0) {
-    listEl.innerHTML = `<li class="ledger-empty" role="status">No matching write-ups. Clear the filter or search term.</li>`;
+    listEl.innerHTML = `<li class="ledger-empty" role="status">No matching write-ups. Clear the category filter or search query.</li>`;
     return;
   }
 
@@ -221,23 +304,26 @@ function renderWriteups() {
     .map(
       (item) => `
       <li class="ledger-row">
-        <button type="button" class="ledger-trigger" data-open-id="${item.id}">
-          <span class="ledger-date">${item.date}</span>
-          <span class="ledger-cat">${item.category}</span>
-          <span>
+        <a class="ledger-link" href="#${item.id}" data-open-id="${item.id}">
+          <span class="ledger-date">${formatDate(item.date)}</span>
+          <span class="ledger-cat">${item.categoryLabel}</span>
+          <span class="ledger-main">
             <span class="ledger-title">${item.title}</span>
             <span class="ledger-desc">${item.summary}</span>
           </span>
-          <span class="ledger-meta">${item.meta}</span>
-        </button>
+          <span class="ledger-meta" translate="no">${item.meta}</span>
+        </a>
       </li>
     `
     )
     .join("");
 
-  listEl.querySelectorAll("[data-open-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-open-id");
+  listEl.querySelectorAll("[data-open-id]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      // Allow Cmd/Ctrl/Shift/middle-click to open in a new tab naturally
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const id = link.getAttribute("data-open-id");
       if (id) openReader(id);
     });
   });
@@ -249,7 +335,7 @@ function renderLabs() {
   listEl.innerHTML = COMPANION_LABS.map(
     (lab) => `
       <li class="ledger-row ledger-static">
-        <span class="ledger-title">${lab.name}</span>
+        <span class="ledger-title" translate="no">${lab.name}</span>
         <span class="ledger-desc">${lab.desc}</span>
       </li>
     `
@@ -273,13 +359,13 @@ async function openReader(id, pushHash = true) {
 
   if (pathEl) pathEl.textContent = item.path;
   if (rawLink) rawLink.setAttribute("href", `./${item.path}`);
-  contentEl.innerHTML = `<p class="ledger-empty">Loading ${item.path}...</p>`;
+  contentEl.innerHTML = `<p class="ledger-empty">Loading ${item.path}…</p>`;
 
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 
   if (pushHash && window.location.hash !== `#${item.id}`) {
-    history.pushState(null, "", `#${item.id}`);
+    history.pushState(null, "", `${window.location.pathname}${window.location.search}#${item.id}`);
   }
 
   try {
@@ -306,7 +392,7 @@ async function openReader(id, pushHash = true) {
           theme: isLight ? "neutral" : "dark",
           themeVariables: isLight
             ? { primaryColor: "#e8e7e0", primaryTextColor: "#121210", lineColor: "#52514c" }
-            : { primaryColor: "#181816", primaryTextColor: "#eeede8", lineColor: "#989791", primaryBorderColor: "#43433e" },
+            : { primaryColor: "#191917", primaryTextColor: "#eeede8", lineColor: "#9b9a94", primaryBorderColor: "#464641" },
         });
         await window.mermaid.run({ nodes: contentEl.querySelectorAll(".mermaid") });
       }
@@ -317,24 +403,35 @@ async function openReader(id, pushHash = true) {
       contentEl.appendChild(pre);
     }
   } catch (err) {
-    contentEl.innerHTML = `<p class="ledger-empty">Could not load ${item.path} (${err.message}). <a href="./${item.path}">Open raw file</a>.</p>`;
+    contentEl.innerHTML = `<p class="ledger-empty">Could not load ${item.path} (${err.message}). <a href="./${item.path}">Open raw Markdown file</a> or refresh to retry.</p>`;
   }
 }
 
 function initFiltersAndDialog() {
-  document.querySelectorAll("[data-filter]").forEach((btn) => {
+  const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
+  const syncFilterButtons = () => {
+    filterBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-filter") === activeCategory));
+    });
+  };
+  syncFilterButtons();
+
+  filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCategory = btn.getAttribute("data-filter") || "all";
-      document.querySelectorAll("[data-filter]").forEach((b) => {
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
+      syncFilterButtons();
+      syncQueryUrl();
       renderWriteups();
     });
   });
 
   const searchInput = document.getElementById("writeup-search");
+  if (searchInput && searchQuery) {
+    searchInput.value = searchQuery;
+  }
   searchInput?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
+    syncQueryUrl();
     renderWriteups();
   });
 
@@ -347,6 +444,7 @@ function initFiltersAndDialog() {
     }
   });
 
+  /* Instant keyboard shortcut: per emil-design-eng, never animate keyboard-initiated focus */
   window.addEventListener("keydown", (e) => {
     if (e.key === "/" && !dialog?.open && document.activeElement !== searchInput && searchInput) {
       e.preventDefault();
@@ -367,7 +465,7 @@ function initFiltersAndDialog() {
 document.addEventListener("DOMContentLoaded", () => {
   mountAscii();
   initToggles();
-  initParallax();
+  initSpringParallax();
   renderWriteups();
   renderLabs();
   initFiltersAndDialog();
