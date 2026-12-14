@@ -376,18 +376,19 @@ a {
   opacity: 0.65;
 }
 
-/* Fixed 10px/10px grid scaled cleanly via transform so glyphs never suffer subpixel width inflation */
+/* SVG grid: glyph positions are fixed by the viewBox, so proportions never stretch */
 .ascii-athena {
-  margin: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+
+.ascii-athena text {
   font-family: var(--font-mono);
   font-size: 10px;
-  line-height: 10px;
-  letter-spacing: 0;
-  color: var(--ink);
-  white-space: pre;
-  display: block;
-  transform: scale(0.6);
-  transform-origin: center center;
+  fill: var(--ink);
+  text-anchor: middle;
 }
 
 .marble-athena {
@@ -858,9 +859,6 @@ a {
   .figure-plane {
     height: 360px;
   }
-  .ascii-athena {
-    transform: scale(0.38);
-  }
   .marble-athena {
     height: 340px;
   }
@@ -902,9 +900,6 @@ a {
   }
   .figure-plane {
     height: 320px;
-  }
-  .ascii-athena {
-    transform: scale(0.34);
   }
   .search-field {
     width: 100%;

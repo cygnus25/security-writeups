@@ -1,4 +1,4 @@
-import { ASCII_ATHENA } from "./ascii.js";
+import { ASCII_ATHENA } from "./ascii.js?v=20261215";
 
 const WRITEUPS = [
   {
@@ -137,9 +137,36 @@ function syncQueryUrl() {
   history.replaceState(null, "", url);
 }
 
+/* Render ASCII as SVG with every glyph placed on an exact 6x10 grid.
+ * Positions come from the grid, not from the font's advance width, so the
+ * bust keeps its true proportions at any zoom, DPI scaling, or fallback font. */
 function mountAscii() {
-  const athena = document.getElementById("ascii-athena");
-  if (athena) athena.textContent = ASCII_ATHENA;
+  const svg = document.getElementById("ascii-athena");
+  if (!svg) return;
+
+  const CELL_W = 6;
+  const CELL_H = 10;
+  const rows = ASCII_ATHENA.split("\n");
+  const cols = Math.max(...rows.map((r) => r.length));
+  const esc = (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c);
+
+  const lines = rows
+    .map((row, r) => {
+      const xs = [];
+      let text = "";
+      for (let c = 0; c < row.length; c++) {
+        if (row[c] === " ") continue;
+        xs.push(c * CELL_W + CELL_W / 2);
+        text += esc(row[c]);
+      }
+      if (!text) return "";
+      return `<text x="${xs.join(" ")}" y="${r * CELL_H + CELL_H * 0.8}">${text}</text>`;
+    })
+    .join("");
+
+  svg.setAttribute("viewBox", `0 0 ${cols * CELL_W} ${rows.length * CELL_H}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.innerHTML = lines;
 }
 
 /* Spring-damped pointer + scroll parallax (per emil-design-eng: never raw 1:1 mouse jump) */
