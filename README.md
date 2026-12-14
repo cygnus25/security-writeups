@@ -1,5 +1,7 @@
 # Cybersecurity Write-Ups & Lab Portfolio
 
+**Live Site:** [cygnus25.github.io/security-writeups](https://cygnus25.github.io/security-writeups/)
+
 Hands-on security write-ups, attack-chain breakdowns, and blue-team detection notes by **Ysera (Yser)** — Bachelor of Computer & Information Sciences (Networks & Cybersecurity) student at AUT, Auckland, NZ.
 
 Each write-up documents both **how an issue is exploited** and **how a SOC analyst or engineer detects and remediates it** (mapped to OWASP, CWE, and MITRE ATT&CK where applicable).

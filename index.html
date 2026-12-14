@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSER // Security Write-Ups &amp; Lab Archive</title>
+  <meta name="description" content="Minimalist monochrome cybersecurity write-ups, attack-chain breakdowns, and SOC detection notes by Yser (Auckland, NZ)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#archive">Skip to dossiers</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>YSER // SEC-ARCHIVE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#archive">Dossiers</a>
+        <a href="#labs">SOC Labs</a>
+        <a href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle monochrome theme">[ PAPER ]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2.5D Monochrome ASCII Parallax Hero -->
+    <section class="hero-stage" aria-label="Introduction">
+      <div class="parallax-layer layer-grid" data-depth="0.18" aria-hidden="true">
+        <pre id="ascii-grid"></pre>
+      </div>
+
+      <div class="parallax-layer layer-columns" data-depth="0.35" aria-hidden="true">
+        <pre id="ascii-col-left"></pre>
+        <pre id="ascii-col-right"></pre>
+      </div>
+
+      <div class="parallax-layer layer-deity" data-depth="0.62" aria-hidden="true">
+        <pre id="ascii-deity" class="ascii-deity"></pre>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-card">
+          <p class="eyebrow">AUCKLAND, NZ // NETWORKS &amp; CYBERSECURITY</p>
+          <h1 class="hero-title">SECURITY<br />WRITE-UPS.</h1>
+          <p class="hero-desc">
+            Hands-on TryHackMe investigations, web exploitation walkthroughs, and SOC detection notes.
+            Every dossier pairs the attack chain with OWASP/MITRE ATT&amp;CK mapping and blue-team hardening.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#archive">Browse Dossiers ↓</a>
+            <a class="btn btn-ghost" href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">Source Repo ↗</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>08</strong> Published Dossiers</span>
+            <span><strong>WEB · SOC · OSINT · AI</strong></span>
+            <span><strong>PRESS /</strong> TO SEARCH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dossier Archive -->
+    <section id="archive" class="container" aria-labelledby="archive-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">INDEX // 01</p>
+          <h2 id="archive-heading" class="section-title">Published Dossiers</h2>
+        </div>
+        <span id="dossier-count" class="section-kicker" aria-live="polite">08 / 08 ENTRIES</span>
+      </div>
+
+      <div class="controls">
+        <div class="filter-tabs" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter-tab" data-filter="soc" aria-pressed="false">SOC / Blue Team</button>
+          <button type="button" class="filter-tab" data-filter="osint-ai" aria-pressed="false">OSINT &amp; AI</button>
+        </div>
+
+        <div class="search-wrap">
+          <label class="sr-only" for="dossier-search">Search dossiers</label>
+          <input
+            id="dossier-search"
+            class="search-input"
+            type="search"
+            placeholder="/ filter by tool, CWE, or room..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <ul id="dossier-list" class="dossier-list" role="list"></ul>
+    </section>
+
+    <!-- Companion Blue-Team Labs -->
+    <section id="labs" class="container labs-section" aria-labelledby="labs-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">INDEX // 02</p>
+          <h2 id="labs-heading" class="section-title">Companion SOC &amp; IT Operations Labs</h2>
+        </div>
+        <span class="section-kicker">DEFENSIVE WORKBENCHES</span>
+      </div>
+
+      <div id="labs-grid" class="labs-grid"></div>
+
+      <pre id="ascii-divider" class="ascii-divider" aria-hidden="true"></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>YSER // AUT NETWORKS &amp; CYBERSECURITY</span>
+      <span>ALL LABS CONDUCTED IN AUTHORISED TRAINING ENVIRONMENTS</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Markdown Dossier Reader -->
+  <div id="reader-overlay" class="reader-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Write-up reader">
+    <div class="reader-shell">
+      <div class="reader-bar">
+        <span id="reader-path" class="reader-path">./</span>
+        <div class="reader-actions">
+          <a id="reader-raw-link" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">Raw .md ↗</a>
+          <button type="button" id="reader-close" class="btn btn-primary">Close [ESC]</button>
+        </div>
+      </div>
+      <article id="reader-content" class="markdown-body"></article>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script type="module" src="./site/app.js"></script>
+</body>
+</html>

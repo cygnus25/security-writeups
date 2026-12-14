@@ -1,7 +1,0 @@
-title: Cybersecurity Write-Ups & Lab Portfolio
-description: TryHackMe write-ups, attack-chain breakdowns, and SOC detection notes by Yser.
-theme: jekyll-theme-cayman
-markdown: GFM
-exclude:
-  - scripts/
-  - .gitignore
