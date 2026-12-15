@@ -47,6 +47,7 @@ Hands-on TryHackMe write-ups, attack-chain breakdowns, and SOC detection notes m
 | Lab / Room | Platform | Key Techniques | Standards / References | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
 | **Advent of Cyber Day 14: Info Stealers** | TryHackMe | Malware triage, browser credential store dumping (DPAPI/keyring) vs. locked `.kdbx` vault | MITRE ATT&CK `T1555.003` · CWE-522 | [Live](https://cygnus25.github.io/security-writeups/#soc-blue-team/thm-info-stealers) · [MD](soc-blue-team/thm-info-stealers.md) |
+| **Blackout (Wireshark & PCAP Analysis)** | TryHackMe | HTTP display filtering, Base64 Basic Auth decoding, `User-Agent` pivoting, Follow HTTP Stream | Network Forensics · CWE-319 / CWE-522 | [Live](https://cygnus25.github.io/security-writeups/#soc-blue-team/thm-blackout-wireshark) · [MD](soc-blue-team/thm-blackout-wireshark.md) |
 | **Wareville Watch (SOC, SIEM & Alert Triage)** | TryHackMe | Host vs. network logs, SIEM detection rules, Event → Alert → Incident funnel, timeline triage, evidence-only shift hand-off | NIST SP 800-61 Rev. 3 · NIST SP 800-92 · MITRE SOC Strategies | [Live](https://cygnus25.github.io/security-writeups/#soc-blue-team/thm-wareville-watch) · [MD](soc-blue-team/thm-wareville-watch.md) |
 
 ### OSINT & AI / LLM Security

@@ -2,6 +2,16 @@ import { ASCII_ATHENA } from "./ascii.js?v=20261215";
 
 const WRITEUPS = [
   {
+    id: "soc-blue-team/thm-blackout-wireshark",
+    path: "soc-blue-team/thm-blackout-wireshark.md",
+    category: "soc",
+    categoryLabel: "SOC",
+    title: "Blackout: Wireshark & PCAP Analysis",
+    summary: "Wireshark HTTP filtering, Base64 Basic Auth decoding, User-Agent pivoting, and C2 stream analysis.",
+    meta: "Wireshark, PCAP, HTTP Basic Auth",
+    date: "2026-12-16",
+  },
+  {
     id: "soc-blue-team/thm-info-stealers",
     path: "soc-blue-team/thm-info-stealers.md",
     category: "soc",

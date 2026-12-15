@@ -38,6 +38,10 @@ WRITEUP_MAP: dict[str, tuple[str, str]] = {
         "soc-blue-team",
         "thm-info-stealers.md",
     ),
+    "THM - Blackout (Wireshark & PCAP Analysis).md": (
+        "soc-blue-team",
+        "thm-blackout-wireshark.md",
+    ),
     "THM - Seven Minutes on the Seine (OSINT & API Leak).md": (
         "osint-ai",
         "thm-seven-minutes-on-the-seine.md",
