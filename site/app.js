@@ -2,6 +2,16 @@ import { ASCII_ATHENA } from "./ascii.js?v=20261215";
 
 const WRITEUPS = [
   {
+    id: "soc-blue-team/thm-info-stealers",
+    path: "soc-blue-team/thm-info-stealers.md",
+    category: "soc",
+    categoryLabel: "SOC",
+    title: "Advent of Cyber Day 14: Info Stealers & Browser Passwords",
+    summary: "How info stealers dump DPAPI/keyring browser stores versus locked password-manager vaults.",
+    meta: "Info Stealer, DPAPI, T1555.003",
+    date: "2026-12-15",
+  },
+  {
     id: "web/thm-hidden-deep-into-my-heart",
     path: "web/thm-hidden-deep-into-my-heart.md",
     category: "web",

@@ -34,6 +34,10 @@ WRITEUP_MAP: dict[str, tuple[str, str]] = {
         "soc-blue-team",
         "thm-wareville-watch.md",
     ),
+    "THM - Advent of Cyber Day 14 (Info Stealers & Browser Passwords).md": (
+        "soc-blue-team",
+        "thm-info-stealers.md",
+    ),
     "THM - Seven Minutes on the Seine (OSINT & API Leak).md": (
         "osint-ai",
         "thm-seven-minutes-on-the-seine.md",
@@ -175,25 +179,37 @@ def convert_wikilinks(text: str, current_subdir: str) -> str:
 
 
 def wrap_flag_spoilers(text: str) -> str:
-    """Wrap THM{...} flags in collapsible <details> spoilers for public GitHub write-ups."""
+    """Wrap THM{...} flags in collapsible <details> spoilers and redact embedded dumps."""
     # 1. Standalone fenced code blocks containing only a THM{...} flag
     text = re.sub(
         r"```text\r?\n(THM\{[^}\r\n]+\})\r?\n```",
         r"<details>\n<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>\n\n```text\n\1\n```\n\n</details>",
         text,
     )
-    # 2. Inline backtick flags (`THM{...}`) not already inside a fenced code block
+    # 2. Redact THM{...} inside multi-line code blocks; wrap inline backtick flags in spoilers
     lines = text.splitlines()
     out: list[str] = []
     in_fence = False
+    in_spoiler_details = False
     for line in lines:
-        if line.strip().startswith("```"):
+        stripped = line.strip()
+        if stripped == "<summary><strong>[ REDACTED // Click to reveal flag ]</strong></summary>":
+            in_spoiler_details = True
+            out.append(line)
+            continue
+        if in_spoiler_details and stripped == "</details>":
+            in_spoiler_details = False
+            out.append(line)
+            continue
+        if stripped.startswith("```"):
             in_fence = not in_fence
             out.append(line)
             continue
-        if not in_fence and "`THM{" in line:
+        if in_fence and not in_spoiler_details and "THM{" in line:
+            line = re.sub(r"THM\{[^}\r\n]+\}", "THM{REDACTED}", line)
+        elif not in_fence and not in_spoiler_details and "`THM{" in line:
             line = re.sub(
-                r"`(THM\{[^}`]+\})`",
+                r"(?:\*\*)?`(THM\{[^}`]+\})`(?:\*\*)?",
                 r"<details><summary>[ REDACTED // Reveal flag ]</summary><code>\1</code></details>",
                 line,
             )
