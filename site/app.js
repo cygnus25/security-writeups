@@ -2,6 +2,16 @@ import { ASCII_ATHENA } from "./ascii.js?v=20261215";
 
 const WRITEUPS = [
   {
+    id: "web/thm-enumeration-brute-force",
+    path: "web/thm-enumeration-brute-force.md",
+    category: "web",
+    categoryLabel: "Web",
+    title: "Enumeration & Brute Force",
+    summary: "Verbose error user enumeration, predictable reset token brute-forcing, and HTTP Basic Auth cracking.",
+    meta: "Burp Intruder, Hydra, CWE-204",
+    date: "2026-12-16",
+  },
+  {
     id: "soc-blue-team/thm-blackout-wireshark",
     path: "soc-blue-team/thm-blackout-wireshark.md",
     category: "soc",

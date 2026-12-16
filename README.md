@@ -41,6 +41,7 @@ Hands-on TryHackMe write-ups, attack-chain breakdowns, and SOC detection notes m
 | **Wareville Gazette** | TryHackMe | Gobuster directory + extension (`-x env`) brute-forcing, `.env` credential exposure | OWASP A01/A05/A07 · CWE-538, CWE-200 · ATT&CK `T1595.003`, `T1552.001` | [Live](https://cygnus25.github.io/security-writeups/#web/thm-wareville-gazette) · [MD](web/thm-wareville-gazette.md) |
 | **Wareville Incident Review Portal** | TryHackMe | Concurrency / TOCTOU race condition (`ThreadPoolExecutor` parallel `POST`) | OWASP A04/A01 · CWE-362, CWE-367, CWE-840 | [Live](https://cygnus25.github.io/security-writeups/#web/thm-wareville-incident-review-portal) · [MD](web/thm-wareville-incident-review-portal.md) |
 | **SQL Injection (Levels 1–4)** | TryHackMe | Union-based, auth bypass, boolean-based blind, time-based blind (`Referer` + `SLEEP`) | OWASP A03 · CWE-89 | [Live](https://cygnus25.github.io/security-writeups/#web/thm-sql-injection) · [MD](web/thm-sql-injection.md) |
+| **Enumeration & Brute Force** | TryHackMe | Verbose login enumeration, predictable `mt_rand()` reset tokens, HTTP Basic Auth (Burp Intruder + Hydra) | OWASP A07 · CWE-204, CWE-330, CWE-307 | [Live](https://cygnus25.github.io/security-writeups/#web/thm-enumeration-brute-force) · [MD](web/thm-enumeration-brute-force.md) |
 
 ### Blue Team & SOC Operations
 

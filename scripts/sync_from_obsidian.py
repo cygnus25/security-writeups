@@ -14,6 +14,10 @@ ASSETS_DIR = REPO_ROOT / "assets"
 
 # Map Obsidian note filenames to (target_subdir, slug_filename)
 WRITEUP_MAP: dict[str, tuple[str, str]] = {
+    "TryHackMe - Enumeration & Brute Force.md": (
+        "web",
+        "thm-enumeration-brute-force.md",
+    ),
     "THM - Hidden Deep Into My Heart (Gobuster & robots.txt).md": (
         "web",
         "thm-hidden-deep-into-my-heart.md",
