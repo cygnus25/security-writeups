@@ -52,6 +52,7 @@
 
 | Lab / Room | Platform | Key Techniques | Standards / References | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
+| **Wareville SSH Brute Force (Auth Log Forensics)** | TryHackMe | Investigating /var/log/auth.log.1 on the compromised Wareville host (cort-srv) revealed a high-velocity SSH brute-force attack from 192.168.130.54... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-wareville-ssh-brute-force) · [MD](soc-blue-team/thm-wareville-ssh-brute-force.md) |
 | **Blackout: Wireshark & PCAP Analysis** | TryHackMe | HTTP display filtering, Base64 Basic Auth decoding, `User-Agent` pivoting, Follow HTTP Stream | Network Forensics · CWE-319 / CWE-522 | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-blackout-wireshark) · [MD](soc-blue-team/thm-blackout-wireshark.md) |
 | **Advent of Cyber Day 14: Info Stealers & Browser Passwords** | TryHackMe | Malware triage, browser credential store dumping (DPAPI/keyring) vs. locked `.kdbx` vault | MITRE ATT&CK `T1555.003` · CWE-522 | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-info-stealers) · [MD](soc-blue-team/thm-info-stealers.md) |
 | **Wareville Watch: SOC, SIEM & Alert Triage** | TryHackMe | Host vs. network logs, SIEM detection rules, Event → Alert → Incident funnel, timeline triage, evidence-only shift hand-off | NIST SP 800-61 Rev. 3 · NIST SP 800-92 · MITRE SOC Strategies | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-wareville-watch) · [MD](soc-blue-team/thm-wareville-watch.md) |

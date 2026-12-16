@@ -1,5 +1,15 @@
 [
   {
+    "id": "soc-blue-team/thm-wareville-ssh-brute-force",
+    "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Wareville SSH Brute Force (Auth Log Forensics)",
+    "summary": "Investigating /var/log/auth.log.1 on the compromised Wareville host (cort-srv) revealed a high-velocity SSH brute-force attack from 192.168.130.54...",
+    "meta": "ssh, brute-force, hydra",
+    "date": "2026-12-17"
+  },
+  {
     "id": "soc-blue-team/thm-blackout-wireshark",
     "path": "soc-blue-team/thm-blackout-wireshark.md",
     "category": "soc",
