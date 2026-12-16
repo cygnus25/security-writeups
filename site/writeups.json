@@ -1,0 +1,112 @@
+[
+  {
+    "id": "soc-blue-team/thm-blackout-wireshark",
+    "path": "soc-blue-team/thm-blackout-wireshark.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Blackout: Wireshark & PCAP Analysis",
+    "summary": "Wireshark HTTP filtering, Base64 Basic Auth decoding, User-Agent pivoting, and C2 stream analysis.",
+    "meta": "Wireshark, PCAP, HTTP Basic Auth",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "web/thm-enumeration-brute-force",
+    "path": "web/thm-enumeration-brute-force.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Enumeration & Brute Force",
+    "summary": "Verbose error user enumeration, predictable reset token brute-forcing, and HTTP Basic Auth cracking.",
+    "meta": "Burp Intruder, Hydra, CWE-204",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "soc-blue-team/thm-info-stealers",
+    "path": "soc-blue-team/thm-info-stealers.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Advent of Cyber Day 14: Info Stealers & Browser Passwords",
+    "summary": "How info stealers dump DPAPI/keyring browser stores versus locked password-manager vaults.",
+    "meta": "Info Stealer, DPAPI, T1555.003",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "web/thm-hidden-deep-into-my-heart",
+    "path": "web/thm-hidden-deep-into-my-heart.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Hidden Deep Into My Heart (lafb2026e9)",
+    "summary": "Recursive Gobuster fuzzing and robots.txt credential leak to admin dashboard.",
+    "meta": "Gobuster, CWE-522, OWASP A05",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "web/thm-wareville-incident-review-portal",
+    "path": "web/thm-wareville-incident-review-portal.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Wareville Incident Review Portal: Race Condition",
+    "summary": "TOCTOU concurrency window via parallel Python POST requests and atomic remediation.",
+    "meta": "TOCTOU, CWE-367, OWASP A04",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "soc-blue-team/thm-wareville-watch",
+    "path": "soc-blue-team/thm-wareville-watch.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Wareville Watch: SOC, SIEM & Alert Triage",
+    "summary": "Host vs. network log ingestion, timeline triage, and evidence-only shift hand-off.",
+    "meta": "SIEM, NIST 800-61, L1 Triage",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "web/thm-sql-injection",
+    "path": "web/thm-sql-injection.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "SQL Injection (Levels 1-4)",
+    "summary": "Union-based extraction, blind auth bypass, boolean oracle, and Referer SLEEP timing.",
+    "meta": "SQLi, MySQL, CWE-89",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "osint-ai/thm-seven-minutes-on-the-seine",
+    "path": "osint-ai/thm-seven-minutes-on-the-seine.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "Seven Minutes on the Seine: OSINT & API Leak",
+    "summary": "DevTools Fetch/XHR inspection exposing CWE-200 excessive data alongside OSINT verification.",
+    "meta": "API Leak, OSINT, CWE-200",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "osint-ai/thm-the-brochure",
+    "path": "osint-ai/thm-the-brochure.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "The Brochure: Byte Lotus SOCMINT",
+    "summary": "PNG forensics triage pivoting into Instagram graph enumeration and Base64 reassembly.",
+    "meta": "SOCMINT, exiftool, Base64",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "osint-ai/thm-the-concierge-knows-too-much",
+    "path": "osint-ai/thm-the-concierge-knows-too-much.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "The Concierge Knows Too Much: VERA Prompt Injection",
+    "summary": "VIP identity spoofing against an LLM concierge to extract system instructions.",
+    "meta": "LLM01, LLM07, Prompt Injection",
+    "date": "2026-12-10"
+  },
+  {
+    "id": "web/thm-wareville-gazette",
+    "path": "web/thm-wareville-gazette.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Wareville Gazette: Gobuster & Exposed Config",
+    "summary": "Single-pass directory and extension scan (-x env) exposing /config.env admin credentials.",
+    "meta": "Gobuster, CWE-538, T1552.001",
+    "date": "2026-12-09"
+  }
+]

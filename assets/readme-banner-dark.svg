@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-label="security-writeups - TryHackMe Write-Ups &amp; Lab Archive · Auckland NZ">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-label="The Codex - Purple-Team Field Notes &amp; Lab Archive · Auckland NZ">
   <rect x="0.5" y="0.5" width="959" height="259" fill="#0a0a0a" stroke="#232320" />
   <g opacity="0.65">
     <circle cx="652" cy="28" r="0.9" fill="#2c2c28" />
@@ -263,11 +263,11 @@
     <text x="81 87 93 99 105 111 117 123 129 135 141 147 153 159 165 171 177 183 189 195 201 207 213 219 225 231 237 243 249 255 261 267 273 279 285 291 297 303 309 315 321 327 333 345 351 357 363 369 375 381 393 399 405 411 417 423 429" y="658">.,*%S*:;;+++:,:::,,,,:,+;;+*?S?%%::.+S;,;;..,......,..:,,</text>
   </g>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace">
-    <text x="48" y="84" font-size="34" font-weight="700" letter-spacing="-1" fill="#eeede8">security-writeups</text>
-    <text x="48" y="114" font-size="14" fill="#9b9a94">TryHackMe Write-Ups &amp; Lab Archive · Auckland NZ</text>
+    <text x="48" y="84" font-size="38" font-weight="700" letter-spacing="-1" fill="#eeede8">The Codex</text>
+    <text x="48" y="114" font-size="14" fill="#9b9a94">Purple-Team Field Notes &amp; Lab Archive · Auckland NZ</text>
     <line x1="48" y1="138" x2="408" y2="138" stroke="#232320" stroke-width="1" />
-    <text x="48" y="168" font-size="13" fill="#9b9a94">8 published notes across Web, SOC, OSINT &amp; AI.</text>
+    <text x="48" y="168" font-size="13" fill="#9b9a94">Offensive attack chains paired with blue-team detection.</text>
     <text x="48" y="190" font-size="13" fill="#9b9a94">Every public flag hidden behind a spoiler toggle.</text>
-    <text x="48" y="226" font-size="12" fill="#5e5d58">cygnus25.github.io/security-writeups</text>
+    <text x="48" y="226" font-size="12" fill="#5e5d58">cygnus25.github.io/the-codex</text>
   </g>
 </svg>

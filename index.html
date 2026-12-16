@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>yser — Security Write-Ups</title>
-  <meta name="description" content="TryHackMe write-ups, web exploitation walkthroughs, and SOC detection notes by Yser in Auckland NZ." />
+  <title>yser — The Codex</title>
+  <meta name="description" content="Purple-team field notes from Auckland NZ — offensive TryHackMe labs paired with SOC detection, OWASP/CWE/MITRE ATT&CK mapping, and hardening." />
   <meta name="theme-color" content="#0a0a0a" />
-  <meta property="og:title" content="yser — Security Write-Ups" />
-  <meta property="og:description" content="Hands-on TryHackMe investigations, web recon, and SOC triage notes with OWASP and MITRE ATT&CK mapping." />
+  <meta property="og:title" content="yser — The Codex" />
+  <meta property="og:description" content="Purple-team field notes pairing offensive TryHackMe attack chains with SOC detection, alert triage, and concrete defender hardening." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./site/styles.css?v=20261215" />
+  <link rel="stylesheet" href="./site/styles.css?v=20261216" />
 </head>
 <body>
   <a class="skip-link" href="#writeups">Skip to Write-Ups</a>
@@ -24,7 +24,7 @@
       <nav class="header-nav" aria-label="Primary">
         <a href="#writeups">Write-Ups</a>
         <a href="#labs">Defensive Labs</a>
-        <a href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/cygnus25/the-codex" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="nav-sep" aria-hidden="true">/</span>
         <button type="button" id="medium-toggle" class="nav-toggle" aria-label="Switch statue view between ASCII and marble">ASCII</button>
         <button type="button" id="theme-toggle" class="nav-toggle" aria-label="Switch between dark noir and light paper theme">Noir</button>
@@ -37,22 +37,22 @@
     <section class="hero" aria-label="Introduction">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1 class="hero-title enter-item" style="--enter-delay: 0ms">Security<br />Write-Ups</h1>
+          <h1 class="hero-title enter-item" style="--enter-delay: 0ms">The<br />Codex</h1>
           <p class="hero-lead enter-item" style="--enter-delay: 55ms">
-            TryHackMe labs, web exploitation walkthroughs, and SOC triage notes from Auckland NZ. Every write-up pairs the attack path with detection rules and hardening.
+            Purple-team field notes from Auckland NZ — offensive TryHackMe labs paired with SOC detection, triage, and hardening.
           </p>
           <div class="hero-actions enter-item" style="--enter-delay: 105ms">
             <a class="btn btn-primary" href="#writeups">Browse Write-Ups</a>
-            <a class="btn btn-ghost" href="https://github.com/cygnus25/security-writeups" target="_blank" rel="noopener noreferrer">View Repository</a>
+            <a class="btn btn-ghost" href="https://github.com/cygnus25/the-codex" target="_blank" rel="noopener noreferrer">View Repository</a>
           </div>
           <dl class="hero-facts enter-item" style="--enter-delay: 150ms">
             <div>
               <dt>Archive</dt>
-              <dd id="fact-count">9 Notes</dd>
+              <dd id="fact-count">—</dd>
             </div>
             <div>
-              <dt>Domains</dt>
-              <dd>Web, SOC, OSINT &amp; AI</dd>
+              <dt>Focus</dt>
+              <dd>Purple Team · Red &amp; Blue</dd>
             </div>
             <div>
               <dt>Location</dt>
@@ -85,7 +85,7 @@
       <div class="band-head">
         <div class="band-title-row">
           <h2 id="writeups-heading">Write-Ups</h2>
-          <span id="result-count" class="result-count" aria-live="polite">9 Notes</span>
+          <span id="result-count" class="result-count" aria-live="polite">—</span>
         </div>
         <div class="filter-bar">
           <div class="filter-group" role="group" aria-label="Filter write-ups by category">
@@ -144,6 +144,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
-  <script type="module" src="./site/app.js?v=20261215c"></script>
+  <script type="module" src="./site/app.js?v=20261216"></script>
 </body>
 </html>
