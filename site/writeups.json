@@ -20,6 +20,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-2",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-2.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Advent of Cyber (Day 2): Password Security & MFA",
+    "summary": "Following the Day 1 breach, McSkidy traced compromised elf accounts on SleighTrack (snowflake123, santa, wareville1) to weak, predictable, and reus...",
+    "meta": "password-security, mfa, credential-stuffing",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
