@@ -42,6 +42,7 @@
 
 | Lab / Room | Platform | Key Techniques | Frameworks / CWEs | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
+| **Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)** | TryHackMe | Following the GET Bandits' signature on the Bank of Wareville Admin Portal, we bypass the login form without a password using SQL injection (' OR 1... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#web/thm-advent-of-cyber-day-10) · [MD](web/thm-advent-of-cyber-day-10.md) |
 | **Advent of Cyber (Day 7): How Websites Work, DNS & HTTP** | TryHackMe | Taking apart the phishing URL https://tbfc-holiday-2026.thm/confirm from Day 6 reveals both how the GET Bandits (Echo and Techo) harvested Warevill... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#web/thm-advent-of-cyber-day-7) · [MD](web/thm-advent-of-cyber-day-7.md) |
 | **Advent of Cyber (Day 9): Next Door Neighbour (IDOR)** | TryHackMe | Logging into The Wareville Gazette subscriber portal as McSkidy (mcskidy:h0meAl0ne2026) reveals an Insecure Direct Object Reference (IDOR) in /acco... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#web/thm-advent-of-cyber-day-9) · [MD](web/thm-advent-of-cyber-day-9.md) |
 | **Enumeration & Brute Force** | TryHackMe | Verbose login enumeration, predictable `mt_rand()` reset tokens, HTTP Basic Auth (Burp Intruder + Hydra) | OWASP A07 · CWE-204, CWE-330, CWE-307 | [Live](https://cygnus25.github.io/the-codex/#web/thm-enumeration-brute-force) · [MD](web/thm-enumeration-brute-force.md) |

@@ -10,6 +10,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "web/thm-advent-of-cyber-day-10",
+    "path": "web/thm-advent-of-cyber-day-10.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)",
+    "summary": "Following the GET Bandits' signature on the Bank of Wareville Admin Portal, we bypass the login form without a password using SQL injection (' OR 1...",
+    "meta": "web, sqli, sql-injection",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-17",
     "path": "soc-blue-team/thm-advent-of-cyber-day-17.md",
     "category": "soc",
