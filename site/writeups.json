@@ -80,6 +80,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "web/thm-advent-of-cyber-day-9",
+    "path": "web/thm-advent-of-cyber-day-9.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Advent of Cyber (Day 9): Next Door Neighbour (IDOR)",
+    "summary": "Logging into The Wareville Gazette subscriber portal as McSkidy (mcskidy:h0meAl0ne2026) reveals an Insecure Direct Object Reference (IDOR) in /acco...",
+    "meta": "web, idor, broken-access-control",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
