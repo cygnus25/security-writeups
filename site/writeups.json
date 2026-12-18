@@ -30,6 +30,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-3",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-3.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Advent of Cyber (Day 3): Phishing & Social Engineering",
+    "summary": "Wareville wasn't emptied by a firewall exploit\u2014it was emptied by a social engineering campaign: a personalized phishing email promising a fully pai...",
+    "meta": "phishing, social-engineering, email-security",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
