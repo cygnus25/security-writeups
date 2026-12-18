@@ -1,5 +1,15 @@
 [
   {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-1",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-1.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Advent of Cyber (Day 1): User Accounts & Event Viewer",
+    "summary": "Investigated suspicious overnight activity on McSkidy's ElfOS workstation using Local Users and Groups and Event Viewer (Event ID 4720 for account...",
+    "meta": "windows, event-viewer, user-accounts",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-17",
     "path": "soc-blue-team/thm-advent-of-cyber-day-17.md",
     "category": "soc",
