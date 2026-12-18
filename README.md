@@ -42,6 +42,7 @@
 
 | Lab / Room | Platform | Key Techniques | Frameworks / CWEs | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
+| **Advent of Cyber (Day 7): How Websites Work, DNS & HTTP** | TryHackMe | Taking apart the phishing URL https://tbfc-holiday-2026.thm/confirm from Day 6 reveals both how the GET Bandits (Echo and Techo) harvested Warevill... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#web/thm-advent-of-cyber-day-7) · [MD](web/thm-advent-of-cyber-day-7.md) |
 | **Enumeration & Brute Force** | TryHackMe | Verbose login enumeration, predictable `mt_rand()` reset tokens, HTTP Basic Auth (Burp Intruder + Hydra) | OWASP A07 · CWE-204, CWE-330, CWE-307 | [Live](https://cygnus25.github.io/the-codex/#web/thm-enumeration-brute-force) · [MD](web/thm-enumeration-brute-force.md) |
 | **Hidden Deep Into My Heart (lafb2026e9)** | TryHackMe | Recursive Gobuster enumeration, `robots.txt` credential leak, admin login | OWASP A01/A05/A07 · CWE-200, CWE-522 · ATT&CK `T1595.003`, `T1552.001` | [Live](https://cygnus25.github.io/the-codex/#web/thm-hidden-deep-into-my-heart) · [MD](web/thm-hidden-deep-into-my-heart.md) |
 | **Wareville Incident Review Portal: Race Condition** | TryHackMe | Concurrency / TOCTOU race condition (`ThreadPoolExecutor` parallel `POST`) | OWASP A04/A01 · CWE-362, CWE-367, CWE-840 | [Live](https://cygnus25.github.io/the-codex/#web/thm-wareville-incident-review-portal) · [MD](web/thm-wareville-incident-review-portal.md) |

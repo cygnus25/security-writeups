@@ -70,6 +70,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "web/thm-advent-of-cyber-day-7",
+    "path": "web/thm-advent-of-cyber-day-7.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Advent of Cyber (Day 7): How Websites Work, DNS & HTTP",
+    "summary": "Taking apart the phishing URL https://tbfc-holiday-2026.thm/confirm from Day 6 reveals both how the GET Bandits (Echo and Techo) harvested Warevill...",
+    "meta": "web, html, css",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
