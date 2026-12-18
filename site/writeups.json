@@ -1,35 +1,5 @@
 [
   {
-    "id": "soc-blue-team/thm-advent-of-cyber-day-1",
-    "path": "soc-blue-team/thm-advent-of-cyber-day-1.md",
-    "category": "soc",
-    "categoryLabel": "SOC",
-    "title": "Advent of Cyber (Day 1): User Accounts & Event Viewer",
-    "summary": "Investigated suspicious overnight activity on McSkidy's ElfOS workstation using Local Users and Groups and Event Viewer (Event ID 4720 for account...",
-    "meta": "windows, event-viewer, user-accounts",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "web/thm-advent-of-cyber-day-10",
-    "path": "web/thm-advent-of-cyber-day-10.md",
-    "category": "web",
-    "categoryLabel": "Web",
-    "title": "Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)",
-    "summary": "Following the GET Bandits' signature on the Bank of Wareville Admin Portal, we bypass the login form without a password using SQL injection (' OR 1...",
-    "meta": "web, sqli, sql-injection",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "osint-ai/thm-advent-of-cyber-day-11",
-    "path": "osint-ai/thm-advent-of-cyber-day-11.md",
-    "category": "osint-ai",
-    "categoryLabel": "OSINT & AI",
-    "title": "Advent of Cyber (Day 11): Say the Magic Words (Direct Prompt Injection)",
-    "summary": "Probing WarevilleBot demonstrates why LLMs cannot enforce security boundaries through system-prompt wording alone. Because [SYSTEM] instructions an...",
-    "meta": "ai-security, prompt-injection, llm",
-    "date": "2026-12-18"
-  },
-  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-17",
     "path": "soc-blue-team/thm-advent-of-cyber-day-17.md",
     "category": "soc",
@@ -37,76 +7,6 @@
     "title": "Advent of Cyber (Day 17): Digital Forensics & Magic Bytes",
     "summary": "Recovered a corrupted evidence file (griddump) left behind by the GET Bandits by identifying its JFIF / Exif markers with xxd, restoring its wiped...",
     "meta": "digital-forensics, exif, steganography",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "soc-blue-team/thm-advent-of-cyber-day-2",
-    "path": "soc-blue-team/thm-advent-of-cyber-day-2.md",
-    "category": "soc",
-    "categoryLabel": "SOC",
-    "title": "Advent of Cyber (Day 2): Password Security & MFA",
-    "summary": "Following the Day 1 breach, McSkidy traced compromised elf accounts on SleighTrack (snowflake123, santa, wareville1) to weak, predictable, and reus...",
-    "meta": "password-security, mfa, credential-stuffing",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "soc-blue-team/thm-advent-of-cyber-day-3",
-    "path": "soc-blue-team/thm-advent-of-cyber-day-3.md",
-    "category": "soc",
-    "categoryLabel": "SOC",
-    "title": "Advent of Cyber (Day 3): Phishing & Social Engineering",
-    "summary": "Wareville wasn't emptied by a firewall exploit\u2014it was emptied by a social engineering campaign: a personalized phishing email promising a fully pai...",
-    "meta": "phishing, social-engineering, email-security",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "soc-blue-team/thm-advent-of-cyber-day-4",
-    "path": "soc-blue-team/thm-advent-of-cyber-day-4.md",
-    "category": "soc",
-    "categoryLabel": "SOC",
-    "title": "Advent of Cyber (Day 4): Linux Fundamentals & Service Triage",
-    "summary": "While inventorying the Wareville Data Centre, McSkidy discovers a forgotten Ubuntu 24.04.4 LTS test server (ECTO1-WEB) running unattended for over...",
-    "meta": "linux, bash, systemd",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "osint-ai/thm-advent-of-cyber-day-5",
-    "path": "osint-ai/thm-advent-of-cyber-day-5.md",
-    "category": "osint-ai",
-    "categoryLabel": "OSINT & AI",
-    "title": "Advent of Cyber (Day 5): OSINT & Document Metadata",
-    "summary": "To understand how the bandits crafted hyper-personalized phishing emails for every Wareville resident without breaking into anything, McSkidy walks...",
-    "meta": "osint, metadata, exiftool",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "osint-ai/thm-advent-of-cyber-day-6",
-    "path": "osint-ai/thm-advent-of-cyber-day-6.md",
-    "category": "osint-ai",
-    "categoryLabel": "OSINT & AI",
-    "title": "Advent of Cyber (Day 6): LLMs, Next-Token Prediction & AI Triage",
-    "summary": "To understand how attackers generated hundreds of hyper-personalized phishing emails in a single morning, McSkidy examines Large Language Models (L...",
-    "meta": "ai-security, llm, phishing",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "web/thm-advent-of-cyber-day-7",
-    "path": "web/thm-advent-of-cyber-day-7.md",
-    "category": "web",
-    "categoryLabel": "Web",
-    "title": "Advent of Cyber (Day 7): How Websites Work, DNS & HTTP",
-    "summary": "Taking apart the phishing URL https://tbfc-holiday-2026.thm/confirm from Day 6 reveals both how the GET Bandits (Echo and Techo) harvested Warevill...",
-    "meta": "web, html, css",
-    "date": "2026-12-18"
-  },
-  {
-    "id": "web/thm-advent-of-cyber-day-9",
-    "path": "web/thm-advent-of-cyber-day-9.md",
-    "category": "web",
-    "categoryLabel": "Web",
-    "title": "Advent of Cyber (Day 9): Next Door Neighbour (IDOR)",
-    "summary": "Logging into The Wareville Gazette subscriber portal as McSkidy (mcskidy:h0meAl0ne2026) reveals an Insecure Direct Object Reference (IDOR) in /acco...",
-    "meta": "web, idor, broken-access-control",
     "date": "2026-12-18"
   },
   {
@@ -180,6 +80,16 @@
     "date": "2026-12-14"
   },
   {
+    "id": "osint-ai/thm-advent-of-cyber-day-11",
+    "path": "osint-ai/thm-advent-of-cyber-day-11.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 11): Say the Magic Words (Direct Prompt Injection)",
+    "summary": "Probing WarevilleBot demonstrates why LLMs cannot enforce security boundaries through system-prompt wording alone. Because [SYSTEM] instructions an...",
+    "meta": "ai-security, prompt-injection, llm",
+    "date": "2026-12-12"
+  },
+  {
     "id": "web/thm-sql-injection",
     "path": "web/thm-sql-injection.md",
     "category": "web",
@@ -187,6 +97,16 @@
     "title": "SQL Injection (Levels 1-4)",
     "summary": "Union-based extraction, blind auth bypass, boolean oracle, and Referer SLEEP timing.",
     "meta": "SQLi, MySQL, CWE-89",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "web/thm-advent-of-cyber-day-10",
+    "path": "web/thm-advent-of-cyber-day-10.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)",
+    "summary": "Following the GET Bandits' signature on the Bank of Wareville Admin Portal, we bypass the login form without a password using SQL injection (' OR 1...",
+    "meta": "web, sqli, sql-injection",
     "date": "2026-12-11"
   },
   {
@@ -220,6 +140,16 @@
     "date": "2026-12-10"
   },
   {
+    "id": "web/thm-advent-of-cyber-day-9",
+    "path": "web/thm-advent-of-cyber-day-9.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 9): Next Door Neighbour (IDOR)",
+    "summary": "Logging into The Wareville Gazette subscriber portal as McSkidy (mcskidy:h0meAl0ne2026) reveals an Insecure Direct Object Reference (IDOR) in /acco...",
+    "meta": "web, idor, broken-access-control",
+    "date": "2026-12-10"
+  },
+  {
     "id": "web/thm-wareville-gazette",
     "path": "web/thm-wareville-gazette.md",
     "category": "web",
@@ -228,5 +158,75 @@
     "summary": "Single-pass directory and extension scan (-x env) exposing /config.env admin credentials.",
     "meta": "Gobuster, CWE-538, T1552.001",
     "date": "2026-12-09"
+  },
+  {
+    "id": "web/thm-advent-of-cyber-day-7",
+    "path": "web/thm-advent-of-cyber-day-7.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 7): How Websites Work, DNS & HTTP",
+    "summary": "Taking apart the phishing URL https://tbfc-holiday-2026.thm/confirm from Day 6 reveals both how the GET Bandits (Echo and Techo) harvested Warevill...",
+    "meta": "web, html, css",
+    "date": "2026-12-08"
+  },
+  {
+    "id": "osint-ai/thm-advent-of-cyber-day-6",
+    "path": "osint-ai/thm-advent-of-cyber-day-6.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 6): LLMs, Next-Token Prediction & AI Triage",
+    "summary": "To understand how attackers generated hundreds of hyper-personalized phishing emails in a single morning, McSkidy examines Large Language Models (L...",
+    "meta": "ai-security, llm, phishing",
+    "date": "2026-12-07"
+  },
+  {
+    "id": "osint-ai/thm-advent-of-cyber-day-5",
+    "path": "osint-ai/thm-advent-of-cyber-day-5.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 5): OSINT & Document Metadata",
+    "summary": "To understand how the bandits crafted hyper-personalized phishing emails for every Wareville resident without breaking into anything, McSkidy walks...",
+    "meta": "osint, metadata, exiftool",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-4",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-4.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 4): Linux Fundamentals & Service Triage",
+    "summary": "While inventorying the Wareville Data Centre, McSkidy discovers a forgotten Ubuntu 24.04.4 LTS test server (ECTO1-WEB) running unattended for over...",
+    "meta": "linux, bash, systemd",
+    "date": "2026-12-05"
+  },
+  {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-3",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-3.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 3): Phishing & Social Engineering",
+    "summary": "Wareville wasn't emptied by a firewall exploit\u00e2\u20ac\u201dit was emptied by a social engineering campaign: a personalized phishing email promising a fully p...",
+    "meta": "phishing, social-engineering, email-security",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-2",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-2.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 2): Password Security & MFA",
+    "summary": "Following the Day 1 breach, McSkidy traced compromised elf accounts on SleighTrack (snowflake123, santa, wareville1) to weak, predictable, and reus...",
+    "meta": "password-security, mfa, credential-stuffing",
+    "date": "2026-12-03"
+  },
+  {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-1",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-1.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "TryHackMe \u00e2\u20ac\u201d Advent of Cyber (Day 1): User Accounts & Event Viewer",
+    "summary": "Investigated suspicious overnight activity on McSkidy's ElfOS workstation using Local Users and Groups and Event Viewer (Event ID 4720 for account...",
+    "meta": "windows, event-viewer, user-accounts",
+    "date": "2026-12-02"
   }
 ]

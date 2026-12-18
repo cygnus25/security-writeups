@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)
+# TryHackMe â€” Advent of Cyber (Day 10): Let Myself In (SQLi Auth Bypass)
 
 > [!NOTE]
 > **Key Takeaway**

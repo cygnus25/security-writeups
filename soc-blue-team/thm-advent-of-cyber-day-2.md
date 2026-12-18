@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 2): Password Security & MFA
+# TryHackMe â€” Advent of Cyber (Day 2): Password Security & MFA
 
 > [!NOTE]
 > **Key Takeaway**
@@ -51,14 +51,14 @@ flowchart LR
 
 1. **Length (Most Important):** Every extra character multiplies the search space exponentially.
 2. **Unpredictability:** Avoid themed words (`dragoncastlefirekingdom`); use unrelated words chosen randomly (e.g., diceware/generator), because human-picked words still follow predictable associations.
-3. **Complexity:** Use numbers, mixed case, and symbols (`m4rbl3-Trump3t-c4ctu5-r4i1W4y@#!`) as a finishing touch—never rely on predictable leetspeak alone (`P@ssw0rd!`), as cracking tools test those automatically.
+3. **Complexity:** Use numbers, mixed case, and symbols (`m4rbl3-Trump3t-c4ctu5-r4i1W4y@#!`) as a finishing touchâ€”never rely on predictable leetspeak alone (`P@ssw0rd!`), as cracking tools test those automatically.
 
 ---
 
 ## 3. Password Managers & Multi-Factor Authentication (MFA)
 
 ### Password Managers
-Reusing the same password across services means a single breach compromises every account. A **password manager** (e.g., cloud-synced like **1Password** or local/offline like **KeePass**) generates and stores a unique, random password per site inside an encrypted vault—leaving you with only one **master password** to remember.
+Reusing the same password across services means a single breach compromises every account. A **password manager** (e.g., cloud-synced like **1Password** or local/offline like **KeePass**) generates and stores a unique, random password per site inside an encrypted vaultâ€”leaving you with only one **master password** to remember.
 
 ![aoc-day2-password-manager](../assets/aoc-day2-password-manager.jpg)
 

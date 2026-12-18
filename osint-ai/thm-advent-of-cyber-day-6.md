@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 6): LLMs, Next-Token Prediction & AI Triage
+# TryHackMe â€” Advent of Cyber (Day 6): LLMs, Next-Token Prediction & AI Triage
 
 > [!NOTE]
 > **Key Takeaway**
@@ -9,7 +9,7 @@
 
 ## Scenario Overview
 
-No human could manually write hundreds of unique, personalized phishing emails tailored to every resident's name, role, and manager in one morning. That scale points directly to a **Large Language Model (LLM)**. Using two built-in assistants—**ELF** (*Everyday Language Friend*) and **AIDE** (*AI Investigation and Detection Engine*, connected to Wareville's internal docs)—we inspect both how LLMs generate text and how defenders use them for triage and research.
+No human could manually write hundreds of unique, personalized phishing emails tailored to every resident's name, role, and manager in one morning. That scale points directly to a **Large Language Model (LLM)**. Using two built-in assistantsâ€”**ELF** (*Everyday Language Friend*) and **AIDE** (*AI Investigation and Detection Engine*, connected to Wareville's internal docs)â€”we inspect both how LLMs generate text and how defenders use them for triage and research.
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
 ### Email Analysis
 Providing **AIDE** with a clear role/instruction prompt (`"I will send you an email. Analyse whether it is phishing and explain why."`) followed by the Wareville lure highlights:
 - **Suspicious URL:** `https://tbfc-holiday-2026.thm/confirm`
-- **Deceptive Sender:** `townhall@warevile.thm` (**typosquatting**—missing an `l` from `wareville.thm`)
+- **Deceptive Sender:** `townhall@warevile.thm` (**typosquatting**â€”missing an `l` from `wareville.thm`)
 
 ![aoc-day6-aide-phishing](../assets/aoc-day6-aide-phishing.png)
 

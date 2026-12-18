@@ -1,15 +1,15 @@
-# TryHackMe — Advent of Cyber (Day 5): OSINT & Document Metadata
+# TryHackMe â€” Advent of Cyber (Day 5): OSINT & Document Metadata
 
 > [!NOTE]
 > **Key Takeaway**
 >
-> To understand how the bandits crafted hyper-personalized phishing emails for every Wareville resident without breaking into anything, McSkidy walks through an **OSINT (Open Source Intelligence)** investigation of *The Wareville Gazette*. By combining four public sources—the **Our Team** staff page (email format), `robots.txt` (`Disallow:` pointing to an unlinked page), `exiftool` metadata inside `WarevilleGazetteAnnualReport2025.pdf` (`Author: jfrostwood`), and a public bio—we build a complete target profile for **Jamie Frostwood** without touching a single exploit.
+> To understand how the bandits crafted hyper-personalized phishing emails for every Wareville resident without breaking into anything, McSkidy walks through an **OSINT (Open Source Intelligence)** investigation of *The Wareville Gazette*. By combining four public sourcesâ€”the **Our Team** staff page (email format), `robots.txt` (`Disallow:` pointing to an unlinked page), `exiftool` metadata inside `WarevilleGazetteAnnualReport2025.pdf` (`Author: jfrostwood`), and a public bioâ€”we build a complete target profile for **Jamie Frostwood** without touching a single exploit.
 
 ---
 
 ## Scenario Overview
 
-Every phishing email that emptied Wareville felt personal—referencing each resident's job, boat, or bakery by name. Rather than breaching systems, attackers gathered this context passively using **OSINT**: publicly accessible information that leaves no trace on the target's logs.
+Every phishing email that emptied Wareville felt personalâ€”referencing each resident's job, boat, or bakery by name. Rather than breaching systems, attackers gathered this context passively using **OSINT**: publicly accessible information that leaves no trace on the target's logs.
 
 ![aoc-day5-osint-profile](../assets/aoc-day5-osint-profile.png)
 

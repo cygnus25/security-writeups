@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 7): How Websites Work, DNS & HTTP
+# TryHackMe â€” Advent of Cyber (Day 7): How Websites Work, DNS & HTTP
 
 > [!NOTE]
 > **Key Takeaway**
@@ -10,9 +10,9 @@
 ## Scenario Overview
 
 McSkidy saved a local copy of the phishing site (`https://tbfc-holiday-2026.thm/confirm`) before the attackers took it offline. Using the interactive **How Websites Really Work** viewer, we inspect three layers:
-1. **The Site** — What Wareville residents saw in the browser.
-2. **The Code** — The underlying HTML and CSS source.
-3. **The Request** — DNS resolution and the raw HTTP request/response exchange.
+1. **The Site** â€” What Wareville residents saw in the browser.
+2. **The Code** â€” The underlying HTML and CSS source.
+3. **The Request** â€” DNS resolution and the raw HTTP request/response exchange.
 
 ---
 

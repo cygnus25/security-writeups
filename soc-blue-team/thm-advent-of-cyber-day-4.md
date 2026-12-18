@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 4): Linux Fundamentals & Service Triage
+# TryHackMe â€” Advent of Cyber (Day 4): Linux Fundamentals & Service Triage
 
 > [!NOTE]
 > **Key Takeaway**

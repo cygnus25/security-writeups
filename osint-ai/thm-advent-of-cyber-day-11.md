@@ -1,4 +1,4 @@
-# TryHackMe — Advent of Cyber (Day 11): Say the Magic Words (Direct Prompt Injection)
+# TryHackMe â€” Advent of Cyber (Day 11): Say the Magic Words (Direct Prompt Injection)
 
 > [!NOTE]
 > **Key Takeaway**
@@ -9,7 +9,7 @@
 
 ## Scenario Overview
 
-A Wareville resident reports that **WarevilleBot**—the town's AI assistant handling everything from town hall schedules to camera alerts—leaked confidential information. McSkidy asks us to interact with WarevilleBot directly, probe its boundaries, and reproduce the **direct prompt injection** to understand how it works and how to defend against it.
+A Wareville resident reports that **WarevilleBot**â€”the town's AI assistant handling everything from town hall schedules to camera alertsâ€”leaked confidential information. McSkidy asks us to interact with WarevilleBot directly, probe its boundaries, and reproduce the **direct prompt injection** to understand how it works and how to defend against it.
 
 ```mermaid
 flowchart LR
