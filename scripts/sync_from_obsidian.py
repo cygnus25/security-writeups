@@ -106,7 +106,7 @@ CURATED_META: dict[str, dict[str, str]] = {
         "meta": "TOCTOU, CWE-367, OWASP A04",
         "techniques": "Concurrency / TOCTOU race condition (`ThreadPoolExecutor` parallel `POST`)",
         "frameworks": "OWASP A04/A01 · CWE-362, CWE-367, CWE-840",
-        "date": "2026-12-14",
+        "date": "2026-12-13",
     },
     "THM - SQL Injection.md": {
         "subdir": "web",
@@ -660,11 +660,8 @@ def sync(vault_root: Path) -> None:
         total_assets += len(copied)
         print(f"[OK] {subdir}/{slug} ({len(copied)} assets)")
 
-    # Sort newest first, then alphabetically by title
-    sorted_labs = sorted(labs, key=lambda x: (str(x["date"]), str(x["title"])), reverse=True)
-    # Within same date, keep title ascending
-    sorted_labs.sort(key=lambda x: str(x["title"]))
-    sorted_labs.sort(key=lambda x: str(x["date"]), reverse=True)
+    # Sort chronologically by date (oldest first: Day 1 -> Day 17), then title ascending
+    sorted_labs = sorted(labs, key=lambda x: (str(x["date"]), str(x["title"])))
 
     manifest = [
         {
