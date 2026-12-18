@@ -23,6 +23,8 @@ flowchart LR
 
 ![THM - Wareville Gazette Attack Chain](../assets/thm-wareville-gazette-attack-chain.jpg)
 
+![aoc-day8-dict-vs-bruteforce](../assets/aoc-day8-dict-vs-bruteforce.jpg)
+
 ---
 
 ## Step-by-Step Walkthrough
