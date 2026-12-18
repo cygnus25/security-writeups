@@ -60,6 +60,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "osint-ai/thm-advent-of-cyber-day-6",
+    "path": "osint-ai/thm-advent-of-cyber-day-6.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "Advent of Cyber (Day 6): LLMs, Next-Token Prediction & AI Triage",
+    "summary": "To understand how attackers generated hundreds of hyper-personalized phishing emails in a single morning, McSkidy examines Large Language Models (L...",
+    "meta": "ai-security, llm, phishing",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
