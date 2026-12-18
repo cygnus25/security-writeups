@@ -40,6 +40,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "soc-blue-team/thm-advent-of-cyber-day-4",
+    "path": "soc-blue-team/thm-advent-of-cyber-day-4.md",
+    "category": "soc",
+    "categoryLabel": "SOC",
+    "title": "Advent of Cyber (Day 4): Linux Fundamentals & Service Triage",
+    "summary": "While inventorying the Wareville Data Centre, McSkidy discovers a forgotten Ubuntu 24.04.4 LTS test server (ECTO1-WEB) running unattended for over...",
+    "meta": "linux, bash, systemd",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-wareville-ssh-brute-force",
     "path": "soc-blue-team/thm-wareville-ssh-brute-force.md",
     "category": "soc",
