@@ -1,4 +1,4 @@
-# TryHackMe â€” Advent of Cyber (Day 1): User Accounts & Event Viewer
+# TryHackMe — Advent of Cyber (Day 1): User Accounts & Event Viewer
 
 > [!NOTE]
 > **Key Takeaway**
@@ -25,10 +25,10 @@ flowchart LR
 
 - **Operating System (OS):** Software sitting between hardware and applications that tells hardware what to do, manages resources, and enforces user access.
 - **Standard Users vs. Administrators:** Standard users (`Users` group) can run apps and manage their own files; administrators (`Administrators` group) hold the master key to install software, change system settings, and create or disable accounts.
-- **Built-in Accounts:** `Administrator` (setup/recovery) and `Guest` (temporary visitors) exist by default and are normally unused or disabledâ€”sudden activity on `Administrator` is a strong red flag.
+- **Built-in Accounts:** `Administrator` (setup/recovery) and `Guest` (temporary visitors) exist by default and are normally unused or disabled—sudden activity on `Administrator` is a strong red flag.
 - **Event Viewer Security IDs:**
-  - `4720` â€” A user account was created.
-  - `4624` â€” An account was successfully logged on.
+  - `4720` — A user account was created.
+  - `4624` — An account was successfully logged on.
 
 ---
 

@@ -3,13 +3,13 @@
 > [!NOTE]
 > **Key Takeaway**
 >
-> Exploited a **Time-of-Check to Time-of-Use (TOCTOU) race condition** in the Wareville Incident Review Portal's token-issuance endpoint (`POST /api/reports/12/issue-token`). By sending 10 concurrent HTTP `POST` requests via Python's `ThreadPoolExecutor`, multiple requests passed the backend's state check before the report was marked as processedâ€”generating duplicate valid investigation tokens and revealing the flag <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details>. **AI can recommend an action, but the backend must enforce security rules atomically under concurrency.**
+> Exploited a **Time-of-Check to Time-of-Use (TOCTOU) race condition** in the Wareville Incident Review Portal's token-issuance endpoint (`POST /api/reports/12/issue-token`). By sending 10 concurrent HTTP `POST` requests via Python's `ThreadPoolExecutor`, multiple requests passed the backend's state check before the report was marked as processed—generating duplicate valid investigation tokens and revealing the flag <details><summary>[ REDACTED // Reveal flag ]</summary><code>THM{one_token_too_many}</code></details>. **AI can recommend an action, but the backend must enforce security rules atomically under concurrency.**
 
 ---
 
 ## Overview & Attack Chain
 
-- **Platform / Context:** TryHackMe â€” Advent of Cyber (Wareville Incident Review Portal / GET Bandits)
+- **Platform / Context:** TryHackMe — Advent of Cyber (Wareville Incident Review Portal / GET Bandits)
 - **Target Endpoint:** `POST http://<MACHINE_IP>/api/reports/12/issue-token`
 - **Primary Vulnerability:** Race Condition (TOCTOU) in state-changing backend logic
 - **Root Cause:** Missing concurrency control between checking token state and marking the report as processed (not the AI classifier)
@@ -25,11 +25,11 @@ sequenceDiagram
     Attacker->>Backend: Request 1
     Attacker->>Backend: Request 2
     Backend->>DB: Req 1: Has token? (No)
-    Backend->>DB: Req 2: Has token? (No â€” not updated yet!)
+    Backend->>DB: Req 2: Has token? (No — not updated yet!)
     Backend->>DB: Req 1: Generate token & mark processed
     Backend->>DB: Req 2: Generate duplicate token & mark processed
     Backend-->>Attacker: Req 1: 200 OK (Token A)
-    Backend-->>Attacker: Req 2: 200 OK (Token B â€” Race Condition!)
+    Backend-->>Attacker: Req 2: 200 OK (Token B — Race Condition!)
 ```
 
 ---
@@ -40,10 +40,10 @@ A **race condition** occurs when multiple concurrent requests access and modify 
 
 In web applications, this typically manifests as a **check-act-update (TOCTOU)** window:
 1. **Check** whether the report already has an investigation token.
-2. **Act** â€” generate the investigation token.
-3. **Update** â€” mark the report as processed.
+2. **Act** — generate the investigation token.
+3. **Update** — mark the report as processed.
 
-Each step looks valid in isolation and behaves safely when requests arrive sequentially. However, if multiple requests arrive within the narrow **timing** window between Step 1 and Step 3, every request reads the stale "not processed" state and passes validationâ€”allowing a single-use action to execute multiple times.
+Each step looks valid in isolation and behaves safely when requests arrive sequentially. However, if multiple requests arrive within the narrow **timing** window between Step 1 and Step 3, every request reads the stale "not processed" state and passes validation—allowing a single-use action to execute multiple times.
 
 > [!NOTE]
 > **Analogy (The Last Christmas Cookie)**
@@ -60,8 +60,8 @@ Each step looks valid in isolation and behaves safely when requests arrive seque
    - **Risk level:** High
    - **Recommendation:** Issue investigation token
    - **Reason:** Multiple failed login attempts from an unknown IP during the Christmas outage.
-3. Click **Issue Investigation Token** once â†’ status changes from `Token issued: No` to `Token issued: Yes`.
-4. Click **Issue Investigation Token** a second time â†’ backend rejects the duplicate request. This confirms the business rule works under **sequential** requests.
+3. Click **Issue Investigation Token** once → status changes from `Token issued: No` to `Token issued: Yes`.
+4. Click **Issue Investigation Token** a second time → backend rejects the duplicate request. This confirms the business rule works under **sequential** requests.
 5. Click **Reset Lab** to clear the issued token and restore the initial state before concurrency testing.
 
 ### 2. Identify the Sensitive Request
@@ -116,12 +116,12 @@ A critical architectural lesson from this room is separating **decision support*
 ## Risk Classification (OWASP / CWE)
 
 - **OWASP Top 10 (2021):**
-  - **A04:2021 â€“ Insecure Design:** Missing concurrency controls around single-use business logic invariants.
-  - **A01:2021 â€“ Broken Access Control:** Enforcement bypass allowing unauthorized duplicate token issuance.
+  - **A04:2021 – Insecure Design:** Missing concurrency controls around single-use business logic invariants.
+  - **A01:2021 – Broken Access Control:** Enforcement bypass allowing unauthorized duplicate token issuance.
 - **CWEs:**
-  - `CWE-362` â€” Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')
-  - `CWE-367` â€” Time-of-check Time-of-use (TOCTOU) Race Condition
-  - `CWE-840` â€” Business Logic Errors
+  - `CWE-362` — Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')
+  - `CWE-367` — Time-of-check Time-of-use (TOCTOU) Race Condition
+  - `CWE-840` — Business Logic Errors
 
 ---
 
@@ -163,21 +163,21 @@ To enforce *"One report = one valid token"* safely under concurrent traffic:
 
 ## Mission Debrief
 
-### What Worked â€” Clean Race Condition Execution
+### What Worked — Clean Race Condition Execution
 After resetting the lab, the concurrent Python script sent parallel `POST` requests to `/api/reports/12/issue-token`, directly demonstrating the **check-then-act (TOCTOU)** race condition in the business logic and proving that more than one investigation token can be issued per report.
 
 **Flow:**
-1. Reset lab state (`Reset Lab` â†’ verify `Token issued: No`)
+1. Reset lab state (`Reset Lab` → verify `Token issued: No`)
 2. Run concurrent `POST` script (`ThreadPoolExecutor`)
-3. Parallel `issue-token` requests hit the validation window simultaneously â†’ duplicate tokens issued
+3. Parallel `issue-token` requests hit the validation window simultaneously → duplicate tokens issued
 
-### Friction Point â€” Stale State & `HTTP 409 Conflict`
+### Friction Point — Stale State & `HTTP 409 Conflict`
 The first script run (at `716s`) was rejected with **`409 Conflict`**, indicating the report already held an investigation token from the earlier single-click verification test. Because the backend state was not clean, the responses reflected existing-token rejections rather than concurrency behavior.
 
 **Flow:**
 1. Single-click token issued earlier during sequential testing
 2. Concurrent script executed against the already-processed report
-3. `409 Conflict` rejections returned â†’ no concurrency evidence captured
+3. `409 Conflict` rejections returned → no concurrency evidence captured
 
 > [!TIP]
 > **Testing Discipline: Reset State Before Every Race Test**
@@ -188,12 +188,12 @@ The first script run (at `716s`) was rejected with **`409 Conflict`**, indicatin
 
 ## Sources & Further Reading
 
-- **PortSwigger Web Security Academy â€” Race Conditions:** [Race conditions (Limit overrun & single-packet attack)](https://portswigger.net/web-security/race-conditions)
+- **PortSwigger Web Security Academy — Race Conditions:** [Race conditions (Limit overrun & single-packet attack)](https://portswigger.net/web-security/race-conditions)
 - **PortSwigger Research (James Kettle):** [Smashing the state machine: the true potential of web race conditions](https://portswigger.net/research/smashing-the-state-machine)
 - **MITRE CWE-362:** [Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')](https://cwe.mitre.org/data/definitions/362.html)
 - **MITRE CWE-367:** [Time-of-check Time-of-use (TOCTOU) Race Condition](https://cwe.mitre.org/data/definitions/367.html)
-- **OWASP Top 10 (2021):** [A04:2021 â€“ Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/)
-- **MDN Web Docs â€” HTTP Status Codes:** [409 Conflict](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409)
+- **OWASP Top 10 (2021):** [A04:2021 – Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/)
+- **MDN Web Docs — HTTP Status Codes:** [409 Conflict](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409)
 
 ---
 

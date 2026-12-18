@@ -660,8 +660,9 @@ def sync(vault_root: Path) -> None:
         total_assets += len(copied)
         print(f"[OK] {subdir}/{slug} ({len(copied)} assets)")
 
-    # Sort chronologically by date (oldest first: Day 1 -> Day 17), then title ascending
-    sorted_labs = sorted(labs, key=lambda x: (str(x["date"]), str(x["title"])))
+    # Sort newest first (Day 17 -> Day 1), then alphabetically by title within same date
+    sorted_labs = sorted(labs, key=lambda x: str(x["title"]))
+    sorted_labs.sort(key=lambda x: str(x["date"]), reverse=True)
 
     manifest = [
         {
