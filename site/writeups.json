@@ -20,6 +20,16 @@
     "date": "2026-12-18"
   },
   {
+    "id": "osint-ai/thm-advent-of-cyber-day-11",
+    "path": "osint-ai/thm-advent-of-cyber-day-11.md",
+    "category": "osint-ai",
+    "categoryLabel": "OSINT & AI",
+    "title": "Advent of Cyber (Day 11): Say the Magic Words (Direct Prompt Injection)",
+    "summary": "Probing WarevilleBot demonstrates why LLMs cannot enforce security boundaries through system-prompt wording alone. Because [SYSTEM] instructions an...",
+    "meta": "ai-security, prompt-injection, llm",
+    "date": "2026-12-18"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-17",
     "path": "soc-blue-team/thm-advent-of-cyber-day-17.md",
     "category": "soc",
