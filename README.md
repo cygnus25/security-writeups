@@ -52,6 +52,7 @@
 
 | Lab / Room | Platform | Key Techniques | Standards / References | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
+| **Advent of Cyber (Day 17): Digital Forensics & Magic Bytes** | TryHackMe | Recovered a corrupted evidence file (griddump) left behind by the GET Bandits by identifying its JFIF / Exif markers with xxd, restoring its wiped... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-advent-of-cyber-day-17) · [MD](soc-blue-team/thm-advent-of-cyber-day-17.md) |
 | **Wareville SSH Brute Force (Auth Log Forensics)** | TryHackMe | Investigating /var/log/auth.log.1 on the compromised Wareville host (cort-srv) revealed a high-velocity SSH brute-force attack from 192.168.130.54... | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-wareville-ssh-brute-force) · [MD](soc-blue-team/thm-wareville-ssh-brute-force.md) |
 | **Blackout: Wireshark & PCAP Analysis** | TryHackMe | HTTP display filtering, Base64 Basic Auth decoding, `User-Agent` pivoting, Follow HTTP Stream | Network Forensics · CWE-319 / CWE-522 | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-blackout-wireshark) · [MD](soc-blue-team/thm-blackout-wireshark.md) |
 | **Advent of Cyber Day 14: Info Stealers & Browser Passwords** | TryHackMe | Malware triage, browser credential store dumping (DPAPI/keyring) vs. locked `.kdbx` vault | MITRE ATT&CK `T1555.003` · CWE-522 | [Live](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-info-stealers) · [MD](soc-blue-team/thm-info-stealers.md) |
