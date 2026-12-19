@@ -42,6 +42,7 @@
 
 | Lab / Room | Platform | Key Techniques | Frameworks / CWEs | Write-Up |
 | :--- | :--- | :--- | :--- | :--- |
+| **Linux PrivEsc Arena: Kernel, Sudo, SUID, Cron & NFS** | TryHackMe | End-to-end Linux privilege escalation lab covering DirtyCow, exposed creds, weak /etc/shadow perms, SSH keys, sudo/LD_PRELOAD, SUID hijacking, CVE-2016-1247, capabilities, cron jobs, and NFS no_root_squash. | Purple Team Lab | [Live](https://cygnus25.github.io/the-codex/#web/thm-linux-privesc-arena) · [MD](web/thm-linux-privesc-arena.md) |
 | **Enumeration & Brute Force** | TryHackMe | Verbose login enumeration, predictable `mt_rand()` reset tokens, HTTP Basic Auth (Burp Intruder + Hydra) | OWASP A07 · CWE-204, CWE-330, CWE-307 | [Live](https://cygnus25.github.io/the-codex/#web/thm-enumeration-brute-force) · [MD](web/thm-enumeration-brute-force.md) |
 | **Hidden Deep Into My Heart (lafb2026e9)** | TryHackMe | Recursive Gobuster enumeration, `robots.txt` credential leak, admin login | OWASP A01/A05/A07 · CWE-200, CWE-522 · ATT&CK `T1595.003`, `T1552.001` | [Live](https://cygnus25.github.io/the-codex/#web/thm-hidden-deep-into-my-heart) · [MD](web/thm-hidden-deep-into-my-heart.md) |
 | **Wareville Incident Review Portal: Race Condition** | TryHackMe | Concurrency / TOCTOU race condition (`ThreadPoolExecutor` parallel `POST`) | OWASP A04/A01 · CWE-362, CWE-367, CWE-840 | [Live](https://cygnus25.github.io/the-codex/#web/thm-wareville-incident-review-portal) · [MD](web/thm-wareville-incident-review-portal.md) |

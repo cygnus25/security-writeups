@@ -10,6 +10,16 @@
     "date": "2026-12-19"
   },
   {
+    "id": "web/thm-linux-privesc-arena",
+    "path": "web/thm-linux-privesc-arena.md",
+    "category": "web",
+    "categoryLabel": "Web",
+    "title": "Linux PrivEsc Arena: Kernel, Sudo, SUID, Cron & NFS",
+    "summary": "End-to-end Linux privilege escalation lab covering DirtyCow, exposed creds, weak /etc/shadow perms, SSH keys, sudo/LD_PRELOAD, SUID hijacking, CVE-2016-1247, capabilities, cron jobs, and NFS no_root_squash.",
+    "meta": "DirtyCow, Sudo, SUID, Cron, NFS",
+    "date": "2026-12-19"
+  },
+  {
     "id": "soc-blue-team/thm-advent-of-cyber-day-17",
     "path": "soc-blue-team/thm-advent-of-cyber-day-17.md",
     "category": "soc",
